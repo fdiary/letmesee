@@ -14,5 +14,5 @@ dist:
 		gzip -9 > $(NAME)-$(VERSION).tar.gz
 	rm -rf $(NAME)-$(VERSION)
 
-copy: 
-	scp $(NAME)-$(VERSION).tar.gz openlab.jp:edict/letmesee/dist/
+copy: dist
+	scp -p $(NAME)-$(VERSION).tar.gz openlab.jp:edict/letmesee/dist/

@@ -19,7 +19,12 @@ require 'cgi'
 begin
 	require 'erb_fast'
 rescue LoadError
-	require 'erb'
+	begin
+		require 'erb'
+	rescue LoadError
+		require 'erb/erbl'
+		ERB = ERbLight
+	end
 end
 
 LetMeSee_VERSION = '1.1'

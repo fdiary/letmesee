@@ -1,3 +1,8 @@
+2003-11-29  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb (LetMeSee::search): Support stemming.
+	* stem.rb: import from <http://www.yasgursfarm.us/rdic/>.
+
 2003-11-22  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb (LetMeSee::hookset): Support decoration hooks.

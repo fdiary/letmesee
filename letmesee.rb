@@ -16,6 +16,7 @@ $KCODE = 'e'
 require 'nkf'
 require 'eb'
 require 'cgi'
+require 'stem'
 begin
 	require 'erb_fast'
 rescue LoadError
@@ -139,7 +140,11 @@ class LetMeSee
 			b.bind(self.bookpath[book])
 			b.hookset = self.hookset(book)
 			b.set(self.bookid[book])
-			return b.send(mode, query, maxhit ).uniq
+			Stem::stem( query ).split(/\|/).each do |i|
+				result = b.send(mode, i, maxhit ).uniq
+				return result if result.length > 0
+			end
+			return nil
 		rescue
 		end
 	end

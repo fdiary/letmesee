@@ -1,6 +1,11 @@
+2004-07-02  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb (gaiji_w): Use gif instead of xbm.
+	(gaiji_n): Ditto.
+
 2004-05-04  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::initialize): recognize not first but last
+	* letmesee.rb (initialize): recognize not first but last
 	value of cgi parameters (query and mode).
 	* skel/search.rhtml: use submit buttons instead of normal links
 	to follow selection of dictionaries.
@@ -9,11 +14,11 @@
 
 2004-05-02  Yoshinori K. OKUJI  <okuji@enbug.org>
 
-	* letmesee.rb (LetMeSee::spell_check): New method.
-	(LetMeSee::num_columns): New attr reader.
-	(LetMeSee::ispell_command): Likewise.
-	(LetMeSee::ispell_dict_list): Likewise.
-	(LetMeSee::load_conf): Initialize @num_columns,
+	* letmesee.rb (spell_check): New method.
+	(num_columns): New attr reader.
+	(ispell_command): Likewise.
+	(ispell_dict_list): Likewise.
+	(load_conf): Initialize @num_columns,
 	@ispell_command and @ispell_dict_list if not initialized.
 	
 	* skel/search.rhtml: Add a result of spell checking at the
@@ -27,7 +32,7 @@
 
 2004-03-23  YAMADA Kazushige <kazusige@pb3.so-net.ne.jp>
 
-	* letmesee.rb (LetMeSee::initialize): bind each subbook.
+	* letmesee.rb (initialize): bind each subbook.
 
 2004-03-22  Kazuhiko  <kazuhiko@fdiary.net>
 
@@ -39,16 +44,16 @@
 
 2003-11-29  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::search): Support stemming.
+	* letmesee.rb (search): Support stemming.
 	* stem.rb: import from <http://www.yasgursfarm.us/rdic/>.
 
 2003-11-22  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::hookset): Support decoration hooks.
+	* letmesee.rb (hookset): Support decoration hooks.
 
 2003-11-20  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::initialize): Catch exception at binding
+	* letmesee.rb (initialize): Catch exception at binding
 	dictionaries.
 
 2003-10-29  Takashi NEMOTO  <tnemoto@mvi.biglobe.ne.jp>
@@ -99,7 +104,7 @@
 
 2003-04-09  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::hookset): Check existence of
+	* letmesee.rb (hookset): Check existence of
 	'HOOK_BEGIN_IN_COLOR_BMP' and 'HOOK_BEGIN_IN_COLOR_JPEG'.
 
 2003-03-04  Kazuhiko  <kazuhiko@fdiary.net>
@@ -115,11 +120,11 @@
 2003-02-03  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb: New variables '@header' and '@footer'.
-	(LetMeSee::mpeg): Use 'read_mpeg' again.
-	(LetMeSee::mono_graphic): Use iterator for safety.
-	(LetMeSee::bmp): Ditto.
-	(LetMeSee::jpeg): Ditto.
-	(LetMeSee::wave): Ditto.
+	(mpeg): Use 'read_mpeg' again.
+	(mono_graphic): Use iterator for safety.
+	(bmp): Ditto.
+	(jpeg): Ditto.
+	(wave): Ditto.
 
 2003-01-29  Kazuhiko  <kazuhiko@fdiary.net>
 
@@ -133,7 +138,7 @@
 
 	* index.rhtml.ja: Display usage on startup.
 
-	* letmesee.rb (LetMeSee::load_conf): 'config.rb' -> 'letmesee.conf'
+	* letmesee.rb (load_conf): 'config.rb' -> 'letmesee.conf'
 
 	* letmesee.css: p.book -> h2, p.heading -> h3
 
@@ -146,14 +151,14 @@
 
 2003-01-21  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::mpeg): Use 'compose_mpegfilename' instead
+	* letmesee.rb (mpeg): Use 'compose_mpegfilename' instead
 	of 'read_mpeg'.
 
 2003-01-20  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rhtml.ja: Add error message.
 	* letmesee.css: Remove 'span.nonewline'
-	* letmesee.rb (LetMeSee::hookset): Remove hooks for NO_NEWLINE.
+	* letmesee.rb (hookset): Remove hooks for NO_NEWLINE.
 
 2003-01-20  OBATA Takuya <den@studio-sbs.org>
 
@@ -166,10 +171,10 @@
 	* dot.htaccess: Revise for *.rb cgi script.
 
 	* config.rb.sample: $xxxx -> @xxxx
-	* letmesee.rb (LetMeSee::initialize): New array '@bookid[]' for
+	* letmesee.rb (initialize): New array '@bookid[]' for
 	record subbook id of each dictionary.
-	(LetMeSee::hookset): Revise for gaiji support.
-	(LetMeSee::load_conf): New function.
+	(hookset): Revise for gaiji support.
+	(load_conf): New function.
 
 	* extract.rb: New file.
 

@@ -202,8 +202,8 @@ class LetMeSee
 		code = @cgi.params['code'][0].to_i
 		b = @dicts[@book]
 		b.fontcode = @fontcode
-		print @cgi.header( {'type' => 'image/x-xbitmap'} )
-		print b.get_widefont(code).to_xbm
+		print @cgi.header( {'type' => 'image/gif'} )
+		print b.get_widefont(code).to_gif
 	end
 
 	# 半角外字の出力
@@ -211,8 +211,8 @@ class LetMeSee
 		code = @cgi.params['code'][0].to_i
 		b = @dicts[@book]
 		b.fontcode = @fontcode
-		print @cgi.header( {'type' => 'image/x-xbitmap'} )
-		print b.get_narrowfont(code).to_xbm
+		print @cgi.header( {'type' => 'image/gif'} )
+		print b.get_narrowfont(code).to_gif
 	end
 
 	# 画像の出力

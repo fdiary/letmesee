@@ -94,7 +94,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.hookset = self.hookset(book)
     b.set(self.bookid[book])
-    return b.menu
+    return b.menu if b.menu_available?
   end
 
   # 著作権表示
@@ -103,7 +103,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.hookset = self.hookset(book)
     b.set(self.bookid[book])
-    return b.copyright
+    return b.copyright if b.copyright_available?
   end
 
   # 全角外字の出力

@@ -1,3 +1,8 @@
+2003-01-22  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* index.rhtml.ja: Support menu and copyright search.
+	* letmesee.rb: Ditto.
+
 2003-01-21  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb (LetMeSee::mpeg): Use 'compose_mpegfilename' instead

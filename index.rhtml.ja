@@ -20,7 +20,7 @@
     <form method="GET" action="./">
       <ul>
 	<% 0.upto(l.bookname.size - 1) do |i| %>
-	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or l.dict.length == 0); " checked" else "" end %>><%= l.bookname[i] %> <a href="./?dict=<%= i %>&amp;type=menu">[メニュー]</a></li>
+	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or l.dict.length == 0); " checked" else "" end %>><%= l.bookname[i] %></li>
 	<% end %>
       </ul>
       <div>
@@ -34,6 +34,8 @@
 	  <option value="exactsearch" <%= if (l.type == 'exactsearch'); "selected" else "" end %>>完全一致</option>
 	  <option value="search" <%= if (l.type != 'exactsearch' && l.type != 'endsearch'); "selected" else "" end %>>前方一致</option>
 	  <option value="endsearch" <%= if (l.type == 'endsearch'); "selected" else "" end %>>後方一致</option>
+	  <option value="menu">メニュー</option>
+	  <option value="copyright">著作権表示</option>
 	</select>
 	　辞書毎の最大ヒット数：
 	<select name="maxhit">
@@ -42,20 +44,26 @@
 	  <option value="50">50</option>
 	</select>
       </div>
-      <% if (l.type == 'menu') then
-	item = l.menu(l.dict[0].to_i)
-	if item then %>
-	  <hr>
-	  <p class="book"><%= l.bookname[l.dict[0].to_i] %></p>
-	  <p class="content"><%= item.html_output %></p>
-	<% end
-      elsif (l.type == 'copyright') then
-	item = l.copyright(l.dict[0].to_i)
-	if item then %>
-	  <hr>
-	  <p class="book"><%= l.bookname[l.dict[0].to_i] %></p>
-	  <p class="content"><%= item.html_output %></p>
-	<% end
+      <% if ((l.type == 'menu') and (l.dict.size != 0)) then
+	l.dict.each do |dict|
+	  dict = dict.to_i
+	  item = l.menu(dict)
+	  if item then %>
+	    <hr>
+	    <p class="book"><%= l.bookname[dict] %></p>
+	    <p class="content"><%= item.html_output %></p>
+	  <% end
+	end
+      elsif ((l.type == 'copyright') and (l.dict.size != 0)) then
+	l.dict.each do |dict|
+	  dict = dict.to_i
+	  item = l.copyright(dict)
+	  if item then %>
+	    <hr>
+	    <p class="book"><%= l.bookname[dict] %></p>
+	    <p class="content"><%= item.html_output %></p>
+	  <% end
+	end
       elsif (l.type == 'reference') then
 	item = l.content(l.book, l.page, l.offset)
 	if item then %>

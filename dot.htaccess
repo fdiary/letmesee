@@ -1,6 +1,8 @@
 AddType application/x-httpd-eruby .rhtml
 Action application/x-httpd-eruby /cgi-bin/eruby.cgi
 DirectoryIndex index.rhtml
+Options +ExecCGI
+AddHandler cgi-script .rb
 
 <Files "*">
     Order deny,allow

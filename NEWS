@@ -1,0 +1,7 @@
+* Changes in 0.2
+
+** 外字の表示、リンクに対応
+
+** config.rb の書式変更
+config.rb.sample を参照してください (従来 $dictlist となっていたものが 
+@dictlist になっています)。

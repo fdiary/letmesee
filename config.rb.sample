@@ -1,4 +1,5 @@
-$dictlist = [
+# 辞書のあるディレクトリを列挙する。
+@dictlist = [
   "/usr/share/dict/koujien",
   "/usr/share/dict/daijirin",
   "/usr/share/dict/srd-fpw",
@@ -7,3 +8,6 @@ $dictlist = [
   "/usr/share/dict/readers",
   "/usr/share/dict/chujiten",
 ]
+
+# 外字のサイズを指定する。(16/24/30/48 のいずれか。無指定時は 16)
+@fontsize = 16

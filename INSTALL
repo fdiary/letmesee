@@ -10,9 +10,8 @@
  ・ modruby.net: eruby の開発元
     http://www.modruby.net/
 
-現状のドキュメントでは eruby のインストールについてまで解説できません。
-eruby を.  rhtml ファイルに関連付けて実行できる環境は自力で構築してくだ
-さい。以下が参考になるでしょう。
+このドキュメントでは eruby のインストールについてまで解説していませんが、
+以下が参考になるでしょう。
 
  ・ Ruby Earrings: 平易な eRuby 解説
     http://kahori.com/ruby/earrings/
@@ -20,9 +19,8 @@ eruby を.  rhtml ファイルに関連付けて実行できる環境は自力で構築してくだ
  ・ 書籍「Ruby を 256 倍使うための本 網道編」(アスキー)
     http://www.ascii.co.jp/books/detail/4-7561/4-7561-3823-3.html
 
-なお、Apache において.rhtml ファイルを eruby で処理させるために参考にな
-るように、.htaccess ファイルのサンプルとして dot.htaccess を同梱してあり
-ます。
+.htaccess ファイルのサンプルとして dot.htaccess を同梱してありますので、
+必要に応じて書き換えてください。
 
 辞書の設定は、letmesee.conf.sample を letmesee.conf にコピーして編集して
 ください。

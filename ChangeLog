@@ -1,6 +1,6 @@
 2003-03-04  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* index.rb.ja: Rename from 'index.rhtml.ja'.
+	* index.rb: Rename from 'index.rhtml.ja'. 
 	Add '#!/usr/bin/eruby -Ke'.
 	(for apache2).
 	* dot.htaccess: 'DirectoryIndex' is now 'index.rb' instead of

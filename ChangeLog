@@ -1,6 +1,10 @@
-2003-10-14  Kazuhiko  <kazuhiko@fdiary.net>
+2003-10-16  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee: Version 1.0.1.
+
+	* letmesee.rb: Remove needless '</a>'.
+
+2003-10-14  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* extract.rb: 'type' -> 'mode'
 	* letmesee.rb: New variable '@index'.

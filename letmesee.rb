@@ -24,7 +24,7 @@ class String
   def html_output
     str = CGI.escapeHTML( self )
     str = str.gsub(/\\&lt;/, '<').gsub(/\\&gt;/, '>').gsub(/\\&quot;/, '"')
-    str = str.gsub(/<reference>(.+?)<\/reference (.+?)>/, '<a href="./?mode=reference&\2">\1</a>')
+    str = str.gsub(/<reference>(.+?)<\/reference (.+?)>/, '<a href="./?mode=reference&amp;\2">\1</a>')
     str = str.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/){"<img src=\"./extract.rb?mode=mono_graphic&#{$3}&#{$1}\">#{$2}</img>"}
     return str
   end
@@ -300,7 +300,9 @@ class LetMeSee
       end
     end
     h.register(EB::HOOK_END_COLOR_GRAPHIC) do |eb2,argv|
-      '\</a\>'
+      unless @force_inline
+	'\</a\>'
+      end
     end
     h.register(EB::HOOK_BEGIN_IN_COLOR_BMP) do |eb2,argv|
       format('\<img src=\"extract.rb?mode=bmp&book=%d&page=%d&offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
@@ -308,9 +310,6 @@ class LetMeSee
     h.register(EB::HOOK_BEGIN_IN_COLOR_JPEG) do |eb2,argv|
       format('\<img src=\"extract.rb?mode=jpeg&book=%d&page=%d&offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
     end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_JPEG)
-    h.register(EB::HOOK_END_IN_COLOR_GRAPHIC) do |eb2,argv|
-      '\</a\>'
-    end
     h.register(EB::HOOK_BEGIN_WAVE) do |eb2,argv|
       format('\<a href=\"extract.rb?mode=wave&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[²»À¼] ',book, argv[2], argv[3], argv[4], argv[5])
     end

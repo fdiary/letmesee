@@ -43,10 +43,10 @@ end
 # let me see...
 class LetMeSee
 	attr_reader :dictlist, :dict, :query, :mode, :maxhit, :bookid, :book
-	attr_reader :page, :offset, :bookname, :bookpath, :bookdir, :code
-	attr_reader :width, :height, :page2, :offset2, :section_anchor
+	attr_reader :bookname, :bookpath, :bookdir
+	attr_reader :section_anchor
 	attr_reader :header, :footer, :index
-       
+
 	PATH = File::dirname( __FILE__ )
 
 	def initialize( cgi, rhtml )
@@ -57,13 +57,6 @@ class LetMeSee
 		@mode = @cgi.params['mode'][0]
 		@maxhit = @cgi.params['maxhit'][0].to_i
 		@book = @cgi.params['book'][0].to_i
-		@page = @cgi.params['page'][0].to_i
-		@offset = @cgi.params['offset'][0].to_i
-		@page2 = @cgi.params['page2'][0].to_i
-		@offset2 = @cgi.params['offset2'][0].to_i
-		@code = @cgi.params['code'][0].to_i
-		@width = @cgi.params['width'][0].to_i
-		@height = @cgi.params['height'][0].to_i
 		@bookname = []		# eg. '広辞苑　第四版'
 		@bookpath = []		# eg. '/mnt/cdrom'
 		@bookdir = []		# eg. 'koujien'
@@ -101,9 +94,19 @@ class LetMeSee
 	def load_conf
 		eval( File::open( "#{PATH}/letmesee.conf" ) { |f| f.read }.untaint )
 		@fontsize = 16 unless @fontsize
+		case @fontsize
+		when 16
+			@fontsize_n = 8; @fontsize_w = 16; @fontcode = EB::FONT_16
+		when 24
+			@fontsize_n = 12; @fontsize_w = 24; @fontcode = EB::FONT_24
+		when 30
+			@fontsize_n = 16; @fontsize_w = 32; @fontcode = EB::FONT_30
+		when 48
+			@fontsize_n = 24; @fontsize_w = 48; @fontcode = EB::FONT_48
+		else
+			@fontsize = 16; @fontsize_n = 8; @fontsize_w = 16; @fontcode = EB::FONT_16
+		end
 		@force_inline = false unless @force_inline
-		@fontcode = fontcode(@fontsize)
-		@force_inline = false if !@force_inline
 		@header = '' if !@header
 		@footer = '' if !@footer
 		@index = './' if !@index
@@ -258,17 +261,6 @@ class LetMeSee
 		end
 	end
 
-	# 外字サイズのコード
-	def fontcode (size)
-		case size
-		when 16 then return EB::FONT_16
-		when 24 then return EB::FONT_24
-		when 30 then return EB::FONT_30
-		when 48 then return EB::FONT_48
-		else @fontsize = 16; return EB::FONT_16
-		end
-	end
-
 	# 各種フックの設定
 	def hookset (book)
 		h = EB::Hookset.new
@@ -276,10 +268,10 @@ class LetMeSee
 			"\\<br\\>\n"
 		end
 		h.register(EB::HOOK_WIDE_FONT) do |eb2,argv|
-			'\<img src=\"' + @index + format('?book=%d&mode=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize, @fontsize)
+			'\<img src=\"' + @index + format('?book=%d&mode=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize_w, @fontsize)
 		end
 		h.register(EB::HOOK_NARROW_FONT) do |eb2,argv|
-			'\<img src=\"' + @index + format('?book=%d&mode=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize / 2, @fontsize)
+			'\<img src=\"' + @index + format('?book=%d&mode=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize_n, @fontsize)
 		end
 		h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
 			'\<strong\>'

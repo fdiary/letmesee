@@ -2,6 +2,7 @@
 
 	* letmesee: Version 1.0.1.
 
+	* index.rb: Make more tdiary-compatible html.
 	* letmesee.rb: Remove needless '</a>'.
 
 2003-10-14  Kazuhiko  <kazuhiko@fdiary.net>

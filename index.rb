@@ -57,9 +57,12 @@
     <% if (l.mode == 'reference') then
       item = l.content(l.book, l.page, l.offset)
       if item then %>
-        <hr>
-        <h2><%= l.bookname[l.book] %></h2>
-        <p class="content"><%= item.html_output %></p>
+        <hr class="sep">
+	<div class="day">
+          <h2><span class="date"><%= l.bookname[l.book] %></span></h2>
+          <p class="content"><%= item.html_output %></p>
+	  <div class="referer"></div>
+	</div>
       <% end
     elsif (l.dict.length != 0) then
       l.dict.each do |dict|
@@ -70,7 +73,7 @@
 	  when 'search', 'exactsearch', 'endsearch' then item = l.search(dict)
 	end
         if (item && item.length != 0) then %>
-          <hr>
+          <hr class="sep">
 	  <div class="day">
             <% case l.mode
               when 'menu', 'copyright' then %>
@@ -83,15 +86,18 @@
 		  <p class="content"><%= item[1].html_output %></p>
 	        <% end
 	    end %>
-	  <div class="referer"></div>
+	    <div class="referer"></div>
 	  </div>
 	<% end
       end
     else %>
       <hr>
-      <h2>let me see... の使い方</h2>
-      <p>検索する辞書を選んで、上部のテキストボックスに検索したい文字列を入力してから [検索] をおしてください。</p>
-      <p>メニュー検索を行ったり著作権を表示したりする場合は、検索方法のプルダウンメニューから「メニュー」または「著作権表示」を選んで、[検索] を押してください。テキストボックスは空欄のままでかまいません。</p>
+      <div class="day">
+	<h2><span class="date">let me see... の使い方</span></h2>
+	<p>検索する辞書を選んで、上部のテキストボックスに検索したい文字列を入力してから [検索] をおしてください。</p>
+	<p>メニュー検索を行ったり著作権を表示したりする場合は、検索方法のプルダウンメニューから「メニュー」または「著作権表示」を選んで、[検索] を押してください。テキストボックスは空欄のままでかまいません。</p>
+	<div class="referer"></div>
+      </div>
     <% end %>
     <hr class="sep">
     <%= l.footer %>

@@ -20,8 +20,8 @@ end
 # let me see...
 class LetMeSee
   attr_reader :dictlist, :dict, :query, :type, :maxhit, :bookid, :book, :page
-  attr_reader :offset, :bookname, :bookpath, :bookdir, :fontsize, :code
-  attr_reader :width, :height, :stoplength, :page2, :offset2
+  attr_reader :offset, :bookname, :bookpath, :bookdir, :code
+  attr_reader :width, :height, :page2, :offset2
 
   PATH = File::dirname( __FILE__ )
 
@@ -68,6 +68,8 @@ class LetMeSee
   def load_conf
     eval( File::open( "#{PATH}/config.rb" ){|f| f.read }.untaint )
     @fontsize = 16 unless @fontsize
+    @force_inline = false unless @force_inline
+    @fontcode = fontcode(@fontsize)
   end
 
   # 検索 (完全一致/前方一致/後方一致)
@@ -111,7 +113,7 @@ class LetMeSee
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
-    b.fontcode = fontcode(self.fontsize)
+    b.fontcode = @fontcode
     print "Content-Type: image/x-xbitmap\n\n"
     print b.get_widefont(code).to_xbm
   end
@@ -121,7 +123,7 @@ class LetMeSee
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
-    b.fontcode = fontcode(self.fontsize)
+    b.fontcode = @fontcode
     print "Content-Type: image/x-xbitmap\n\n"
     print b.get_narrowfont(code).to_xbm
   end
@@ -139,14 +141,14 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: image/bmp\n\n"
-    print b.read_colorgraphic(EB::Position.new(page, offset), self.stoplength)
+    print b.read_colorgraphic(EB::Position.new(page, offset), @stoplength)
   end
   def jpeg (book, page, offset)
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: image/jpeg\n\n"
-    print b.read_colorgraphic(EB::Position.new(page, offset), self.stoplength)
+    print b.read_colorgraphic(EB::Position.new(page, offset), @stoplength)
   end
 
   # 音声の出力
@@ -155,7 +157,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: audio/wav\n\n"
-    print b.read_wavedata(EB::Position.new(page, offset), EB::Position.new(page2, offset2), self.stoplength)
+    print b.read_wavedata(EB::Position.new(page, offset), EB::Position.new(page2, offset2), @stoplength)
   end
 
   # 動画の出力
@@ -164,7 +166,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: video/mpeg\n\n"
-    # print b.read_mpeg(page, offset, page2, offset2, self.stoplength)
+    # print b.read_mpeg(page, offset, page2, offset2, @stoplength)
     # 今のところ↑これだと stoplength が大きいと動かないので↓こっちで...
     print File.new("#{bookpath[book]}/#{bookdir[book]}/movie/#{b.compose_mpegfilename(page, offset, page2, offset2)}").read
   end
@@ -176,7 +178,7 @@ class LetMeSee
       when 24 then return EB::FONT_24
       when 30 then return EB::FONT_30
       when 48 then return EB::FONT_48
-      else return EB::FONT_16
+      else @fontsize = 16; return EB::FONT_16
     end
   end
 
@@ -187,10 +189,10 @@ class LetMeSee
       "\\<br\\>\n"
     end
     h.register(EB::HOOK_WIDE_FONT) do |eb2,argv|
-      format('\<img src=\"extract.rb?book=%d&type=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], self.fontsize, self.fontsize)
+      format('\<img src=\"extract.rb?book=%d&type=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize, @fontsize)
     end
     h.register(EB::HOOK_NARROW_FONT) do |eb2,argv|
-      format('\<img src=\"extract.rb?book=%d&type=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], self.fontsize / 2, self.fontsize)
+      format('\<img src=\"extract.rb?book=%d&type=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize / 2, @fontsize)
     end
     h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
       '\<strong class=\"emphasis\"\>'
@@ -237,10 +239,18 @@ class LetMeSee
       format('\</mono_graphic book=%d&page=%d&offset=%d\>',book, argv[1], argv[2])
     end
     h.register(EB::HOOK_BEGIN_COLOR_BMP) do |eb2,argv|
-      format('\<a href=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+      if @force_inline
+	format('\<img src=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+      else
+	format('\<a href=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+      end
     end
     h.register(EB::HOOK_BEGIN_COLOR_JPEG) do |eb2,argv|
-      format('\<a href=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+      if @force_inline
+	format('\<img src=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+      else
+	format('\<a href=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+      end
     end
     h.register(EB::HOOK_END_COLOR_GRAPHIC) do |eb2,argv|
       '\</a\>'

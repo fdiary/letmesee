@@ -1,3 +1,7 @@
+2003-01-24  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb: New customizable variable '@force_inline'
+
 2003-01-22  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rhtml.ja: Support menu and copyright search.

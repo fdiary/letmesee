@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+        "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="ja">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=euc-jp">
+<%= css_tag %>
+    <title>let me see...</title>
+  </head>
+  <body>
+    <%= header %>
+    <p>辞書一覧</p>
+    <form method="get" action="<%= index %>">
+      <ul>
+<% 0.upto(bookname.length - 1) do |i| %>
+	<li><input type="checkbox" name="dict" value="<%= i %>"<%= if (dict.include?(i.to_s) or dict.length == 0); " checked" else "" end %>><%= bookname[i] %></li>
+<% end %>
+      </ul>
+      <div>
+	<input name="query" size="20" value="<%= if query then query else '' end %>">
+	<input type="submit" value="検索">
+	検索方法：
+	<select name="mode">
+	  <option value="exactsearch" <%= if (mode == 'exactsearch'); "selected" else "" end %>>完全一致</option>
+	  <option value="search" <%= if (mode != 'exactsearch' && mode != 'endsearch'); "selected" else "" end %>>前方一致</option>
+	  <option value="endsearch" <%= if (mode == 'endsearch'); "selected" else "" end %>>後方一致</option>
+	  <option value="menu">メニュー</option>
+	  <option value="copyright">著作権表示</option>
+	</select>
+	　辞書毎の最大ヒット数：
+	<select name="maxhit">
+	  <option selected value="10">10</option>
+	  <option value="20">20</option>
+	  <option value="50">50</option>
+	</select>
+      </div>
+    </form>

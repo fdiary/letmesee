@@ -1,0 +1,25 @@
+<%
+dict.each do |dict|
+        dict = dict.to_i
+	item = search( dict )
+        if (item && item.length != 0) then
+%>
+    <hr class="sep">
+    <div class="day">
+      <h2><span class="date"><%= bookname[dict] %> Hit:<%= item.length %></span></h2>
+      <div class="body">
+<%
+		item.each do |item|
+%>
+	<div class="section">
+	  <h3><%= section_anchor %><%= html_output( item[0] ) %></h3>
+	  <p class="content"><%= html_output( item[1] ) %></p>
+	</div>
+<% end %>
+      </div>
+      <div class="referer"></div>
+    </div>
+<%
+	end
+end
+%>

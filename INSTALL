@@ -1,14 +1,10 @@
 ◇インストール
 
-'let me see...' は RubyEB および eruby を使った CGI として実装されていま
-す。実行するためには WWW サーバだけでなく、RubyEB および eruby が必要で
-す。
+'let me see...' は RubyEB を使った CGI として実装されています。実行する
+ためには WWW サーバだけでなく、RubyEB が必要です。
 
  ・ RubyEB の開発元
     http://rubyeb.sourceforge.net/
-
- ・ eruby の開発元
-    http://www.modruby.net/
 
 .htaccess ファイルのサンプルとして dot.htaccess を同梱してありますので、
 必要に応じて書き換えてください。

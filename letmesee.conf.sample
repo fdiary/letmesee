@@ -1,5 +1,5 @@
 #
-# let me see... configuration file $Revision: 1.7 $
+# let me see... configuration file $Revision: 1.8 $
 #
 
 # 辞書のあるディレクトリ【必須】
@@ -31,16 +31,15 @@
 # ヘッダ
 #   ページの先頭部分に埋め込まれる文を指定します。「HEADER」に挟まれた部
 #   分を書き換えて下さい。そのままの形で埋め込まれるので、HTML タグが使
-#   えます。また、文字列中には eRuby タグが使用できます。
-
+#   えます。
 @header = <<HEADER
 <div><img src="logo.png" alt="let me see..." width="309" height="90"></div>
 <div>↑これはヘッダの例です。</div>
 HEADER
 
 # フッタ
-#   ヘッダ同様、ページの末尾に挿入される文字列を指定できます。
-#   「FOOTER」で挟まれた部分を書き換えてください。
+#   ヘッダ同様、ページの末尾に挿入される文字列を指定できます。「FOOTER」
+#   で挟まれた部分を書き換えてください。
 @footer = <<FOOTER
 <div>↓これはフッタの例です。letmesee.conf で自由に設定できます。</div>
 <div>あらかじめ <a href="README">README</a> には目を通すようにしてください。</div>

@@ -1,3 +1,7 @@
+* Changes in 1.1
+
+** eruby を使わず、erb を使うように変更。
+
 * Changes in 1.0.1
 
 ** ヘッダとフッタのカスタマイズ

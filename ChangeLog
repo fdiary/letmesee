@@ -1,6 +1,14 @@
-2003-10-16  Kazuhiko  <kazuhiko@fdiary.net>
+2003-10-17  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee: Version 1.0.1.
+	* index.rb: Completely rewritten. Use erb instead of eruby.
+	* letmesee.rb: Revise for erb. Revise for mod_ruby.
+	* skel/header.html: New file.
+	* skel/footer.rhtml: Ditto.
+	* skel/menu.rhtml: Ditto.
+	* skel/reference.rhtml: Ditto.
+	* skel/search.rhtml: Ditto.
+
+2003-10-16  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rb: Make more tdiary-compatible html.
 	* letmesee.rb: Remove needless '</a>'.

@@ -5,11 +5,9 @@
 
 ◇特徴
 
-インストールが簡単で、使いやすいインタフェイスの辞書検索 CGI です。
+インストールが簡単で、使いやすいインタフェイスの電子辞書検索 CGI です。
 
 ◇必要なもの
-
-eruby <http://www.modruby.net/>
 
 EB Library <http://www.sra.co.jp/people/m-kasahr/eb/>
   バージョン 3.3 以降

@@ -1,0 +1,17 @@
+<%
+item = content(book, page, offset)
+if item then
+%>
+    <hr class="sep">
+    <div class="day">
+      <h2><span class="date"><%= bookname[book] %></span></h2>
+      <div class="body">
+	<div class="section">
+	  <p class="content"><%= html_output( item ) %></p>
+	</div>
+      </div>
+      <div class="referer"></div>
+    </div>
+<%
+end
+%>

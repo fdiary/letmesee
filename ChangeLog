@@ -1,5 +1,10 @@
 2001-10-01  Kazuhiko  <kazuhiko@ring.gr.jp>
 
+	* index.rhtml: Move most of logical parts to 'letmesee.rb'.
+
+	* letmesee.rb (String): Add method 'html_output'.
+	(LetMeSee): New class.
+
 	* dot.htaccess: Allow connection from localhost only as default.
 
 	* index.rhtml: Support forward and backward search.

@@ -28,7 +28,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.1'
+LetMeSee_VERSION = '1.1.20040323'
 
 # enhanced CGI class
 class CGI
@@ -67,14 +67,16 @@ class LetMeSee
 				dict = item[0]
 				appendix = item[1]
 			end
-			b=EB::Book.new
-			b.bind(dict)
-			if EB::RUBYEB_VERSION >= '2.5' && appendix
-				b.appendix_path = appendix
-			end
-			0.upto(b.subbook_count-1) do |i|
-				b.set(i)
-				@dicts.push b
+			book=EB::Book.new
+			book.bind(dict)
+			0.upto(book.subbook_count-1) do |i|
+				subbook=EB::Book.new
+				subbook.bind(dict)
+				if EB::RUBYEB_VERSION >= '2.5' && appendix
+					subbook.appendix_path = appendix
+				end
+				subbook.set(i)
+				@dicts.push subbook
 			end
 		end
 	end

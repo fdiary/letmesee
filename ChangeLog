@@ -1,3 +1,7 @@
+2004-03-23  YAMADA Kazushige <kazusige@pb3.so-net.ne.jp>
+
+	* letmesee.rb (LetMeSee::initialize): bind each subbook.
+
 2004-03-22  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb: code refactoring. use semicolon as a separator.

@@ -1,4 +1,16 @@
 <%
+  # Copyright (C) 2002,2003  Kazuhiko <kazuhiko@fdiary.net>
+  #
+  # This program is free software; you can redistribute it and/or modify
+  # it under the terms of the GNU General Public License as published by
+  # the Free Software Foundation; either version 2, or (at your option)
+  # any later version.
+  #
+  # This program is distributed in the hope that it will be useful,
+  # but WITHOUT ANY WARRANTY; without even the implied warranty of
+  # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  # GNU General Public License for more details.
+  #
   $: << File::dirname( ENV['PATH_TRANSLATED'] ) if ENV['PATH_TRANSLATED']
   ERuby.charset = "euc-jp"
   require 'letmesee.rb'
@@ -18,7 +30,7 @@
     <div>¼­½ñ°ìÍ÷</div>
     <form method="GET" action="./">
       <ul>
-	<% 0.upto(l.bookname.size - 1) do |i| %>
+	<% 0.upto(l.bookname.length - 1) do |i| %>
 	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or l.dict.length == 0); " checked" else "" end %>><%= l.bookname[i] %></li>
 	<% end %>
       </ul>
@@ -50,7 +62,7 @@
         <h2><%= l.bookname[l.book] %></h2>
         <p class="content"><%= item.html_output %></p>
       <% end
-    elsif (l.dict.size != 0) then
+    elsif (l.dict.length != 0) then
       l.dict.each do |dict|
         dict = dict.to_i
         case l.type
@@ -58,14 +70,14 @@
 	  when 'copyright' then item = l.copyright(dict)
 	  when 'search', 'exactsearch', 'endsearch' then item = l.search(dict)
 	end
-        if (item.size != 0) then %>
+        if (item.length != 0) then %>
           <hr>
           <% case l.type
             when 'menu', 'copyright' then %>
               <h2><%= l.bookname[dict] %></h2>
               <p class="content"><%= item.html_output %></p>
 	    <% when 'search', 'exactsearch', 'endsearch' then %>
-              <h2><%= l.bookname[dict] %> Hit:<%= item.size %></h2>
+              <h2><%= l.bookname[dict] %> Hit:<%= item.length %></h2>
               <% item.each do |item| %>
 		<h3><%= l.section_anchor %><%= item[0].html_output %></h3>
 		<p class="content"><%= item[1].html_output %></p>

@@ -24,7 +24,8 @@ eruby を.  rhtml ファイルに関連付けて実行できる環境は自力で構築してくだ
 るように、.htaccess ファイルのサンプルとして dot.htaccess を同梱してあり
 ます。
 
-辞書の設定は、config.rb.sample を config.rb にコピーして編集してください。
+辞書の設定は、letmesee.conf.sample を letmesee.conf にコピーして編集して
+ください。
 
 ◇注意
 

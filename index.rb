@@ -39,10 +39,10 @@
 	<input name="query" size="20" value="<%= if l.query then l.query else '' end %>">
 	<input type="submit" value="検索">
 	検索方法：
-	<select name="type">
-	  <option value="exactsearch" <%= if (l.type == 'exactsearch'); "selected" else "" end %>>完全一致</option>
-	  <option value="search" <%= if (l.type != 'exactsearch' && l.type != 'endsearch'); "selected" else "" end %>>前方一致</option>
-	  <option value="endsearch" <%= if (l.type == 'endsearch'); "selected" else "" end %>>後方一致</option>
+	<select name="mode">
+	  <option value="exactsearch" <%= if (l.mode == 'exactsearch'); "selected" else "" end %>>完全一致</option>
+	  <option value="search" <%= if (l.mode != 'exactsearch' && l.mode != 'endsearch'); "selected" else "" end %>>前方一致</option>
+	  <option value="endsearch" <%= if (l.mode == 'endsearch'); "selected" else "" end %>>後方一致</option>
 	  <option value="menu">メニュー</option>
 	  <option value="copyright">著作権表示</option>
 	</select>
@@ -54,7 +54,7 @@
 	</select>
       </div>
     </form>
-    <% if (l.type == 'reference') then
+    <% if (l.mode == 'reference') then
       item = l.content(l.book, l.page, l.offset)
       if item then %>
         <hr>
@@ -64,15 +64,15 @@
     elsif (l.dict.length != 0) then
       l.dict.each do |dict|
         dict = dict.to_i
-        case l.type
+        case l.mode
           when 'menu' then item = l.menu(dict)
 	  when 'copyright' then item = l.copyright(dict)
 	  when 'search', 'exactsearch', 'endsearch' then item = l.search(dict)
 	end
-        if (item.length != 0) then %>
+        if (item && item.length != 0) then %>
           <hr>
 	  <div class="<%= l.class_book %>">
-            <% case l.type
+            <% case l.mode
               when 'menu', 'copyright' then %>
                 <h2><%= l.bookname[dict] %></h2>
                 <p class="content"><%= item.html_output %></p>
@@ -113,7 +113,7 @@
   </head>
   <body>
     <p>
-      <%= "#$! (#{$!.type})".gsub(/</, '&lt;').gsub(/>/, '&gt;') %>
+      <%= "#$! (#{$!.class})".gsub(/</, '&lt;').gsub(/>/, '&gt;') %>
     </p>
     <p>
       <%= $@.join('<br>') %>

@@ -17,22 +17,22 @@ require 'nkf'
 require 'eb'
 require 'cgi'
 
-LetMeSee_VERSION = '1.0'
+LetMeSee_VERSION = '1.0.1'
 
 # for HTML output
 class String
   def html_output
     str = CGI.escapeHTML( self )
     str = str.gsub(/\\&lt;/, '<').gsub(/\\&gt;/, '>').gsub(/\\&quot;/, '"')
-    str = str.gsub(/<reference>(.+?)<\/reference (.+?)>/, '<a href="./?type=reference&\2">\1</a>')
-    str = str.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/){"<img src=\"./extract.rb?type=mono_graphic&#{$3}&#{$1}\">#{$2}</img>"}
+    str = str.gsub(/<reference>(.+?)<\/reference (.+?)>/, '<a href="./?mode=reference&\2">\1</a>')
+    str = str.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/){"<img src=\"./extract.rb?mode=mono_graphic&#{$3}&#{$1}\">#{$2}</img>"}
     return str
   end
 end
 
 # let me see...
 class LetMeSee
-  attr_reader :dictlist, :dict, :query, :type, :maxhit, :bookid, :book, :page
+  attr_reader :dictlist, :dict, :query, :mode, :maxhit, :bookid, :book, :page
   attr_reader :offset, :bookname, :bookpath, :bookdir, :code
   attr_reader :width, :height, :page2, :offset2, :class_book, :section_anchor
   attr_reader :header, :footer
@@ -52,7 +52,7 @@ class LetMeSee
     @cgi = CGI::new
     @query = NKF.nkf('-e', @cgi.params['query'][0] || '')
     @dict = @cgi.params['dict']
-    @type = @cgi.params['type'][0]
+    @mode = @cgi.params['mode'][0]
     @maxhit = @cgi.params['maxhit'][0].to_i
     @book = @cgi.params['book'][0].to_i
     @page = @cgi.params['page'][0].to_i
@@ -112,7 +112,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.hookset = self.hookset(book)
     b.set(self.bookid[book])
-    return b.send(type, query, maxhit ).uniq
+    return b.send(mode, query, maxhit ).uniq
   end
 
   # リファレンスの表示等
@@ -236,10 +236,10 @@ class LetMeSee
       "\\<br\\>\n"
     end
     h.register(EB::HOOK_WIDE_FONT) do |eb2,argv|
-      format('\<img src=\"extract.rb?book=%d&type=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize, @fontsize)
+      format('\<img src=\"extract.rb?book=%d&mode=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize, @fontsize)
     end
     h.register(EB::HOOK_NARROW_FONT) do |eb2,argv|
-      format('\<img src=\"extract.rb?book=%d&type=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize / 2, @fontsize)
+      format('\<img src=\"extract.rb?book=%d&mode=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize / 2, @fontsize)
     end
     h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
       '\<strong\>'
@@ -287,38 +287,38 @@ class LetMeSee
     end
     h.register(EB::HOOK_BEGIN_COLOR_BMP) do |eb2,argv|
       if @force_inline
-	format('\<img src=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+	format('\<img src=\"extract.rb?mode=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
       else
-	format('\<a href=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+	format('\<a href=\"extract.rb?mode=bmp&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
       end
     end
     h.register(EB::HOOK_BEGIN_COLOR_JPEG) do |eb2,argv|
       if @force_inline
-	format('\<img src=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+	format('\<img src=\"extract.rb?mode=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
       else
-	format('\<a href=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+	format('\<a href=\"extract.rb?mode=jpeg&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
       end
     end
     h.register(EB::HOOK_END_COLOR_GRAPHIC) do |eb2,argv|
       '\</a\>'
     end
     h.register(EB::HOOK_BEGIN_IN_COLOR_BMP) do |eb2,argv|
-      format('\<img src=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+      format('\<img src=\"extract.rb?mode=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
     end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_BMP)
     h.register(EB::HOOK_BEGIN_IN_COLOR_JPEG) do |eb2,argv|
-      format('\<img src=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+      format('\<img src=\"extract.rb?mode=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
     end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_JPEG)
     h.register(EB::HOOK_END_IN_COLOR_GRAPHIC) do |eb2,argv|
       '\</a\>'
     end
     h.register(EB::HOOK_BEGIN_WAVE) do |eb2,argv|
-      format('\<a href=\"extract.rb?type=wave&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[音声] ',book, argv[2], argv[3], argv[4], argv[5])
+      format('\<a href=\"extract.rb?mode=wave&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[音声] ',book, argv[2], argv[3], argv[4], argv[5])
     end
     h.register(EB::HOOK_END_WAVE) do |eb2,argv|
       '\</a\>'
     end
     h.register(EB::HOOK_BEGIN_MPEG) do |eb2,argv|
-      format('\<a href=\"extract.rb?type=mpeg&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[動画] ',book, argv[2], argv[3], argv[4], argv[5])
+      format('\<a href=\"extract.rb?mode=mpeg&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[動画] ',book, argv[2], argv[3], argv[4], argv[5])
     end
     h.register(EB::HOOK_END_MPEG) do |eb2,argv|
       '\</a\>'

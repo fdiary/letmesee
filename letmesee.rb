@@ -68,12 +68,13 @@ class LetMeSee
                 @bookpath = []		# eg. '/mnt/cdrom'
                 @bookdir = []		# eg. 'koujien'
                 @bookid = []		# subbook คฮรอ
-                @dictlist.each do |dictlist|
+                @dictlist.each do |dict|
                         b=EB::Book.new
-                        b.bind(dictlist)
+			STDERR.puts dict
+                        b.bind(dict)
                         0.upto(b.subbook_count-1) do |i|
                                 @bookname.push(b.title(i))
-                                @bookpath.push(dictlist)
+                                @bookpath.push(dict)
                                 @bookdir.push(b.directory(i))
                                 @bookid.push(i)
                         end
@@ -170,7 +171,7 @@ class LetMeSee
                 b.bind(self.bookpath[book])
                 b.set(self.bookid[book])
                 b.fontcode = @fontcode
-                print @cgi.header( {'type' => 'Content-Type: image/x-xbitmap'} )
+                print @cgi.header( {'type' => 'image/x-xbitmap'} )
                 print b.get_widefont(code).to_xbm
         end
        
@@ -180,7 +181,7 @@ class LetMeSee
                 b.bind(self.bookpath[book])
                 b.set(self.bookid[book])
                 b.fontcode = @fontcode
-                print @cgi.header( {'type' => 'Content-Type: image/x-xbitmap'} )
+                print @cgi.header( {'type' => 'image/x-xbitmap'} )
                 print b.get_narrowfont(code).to_xbm
         end
 
@@ -190,7 +191,7 @@ class LetMeSee
                 b.bind(self.bookpath[book])
                 b.set(self.bookid[book])
                 pos = EB::Position.new(page, offset)
-                print @cgi.header( {'type' => 'Content-Type: image/bmp'} )
+                print @cgi.header( {'type' => 'image/bmp'} )
                 print b.read_monographic(pos, width, height) do |data|
                         print data
                 end
@@ -200,7 +201,7 @@ class LetMeSee
                 b.bind(self.bookpath[book])
                 b.set(self.bookid[book])
                 pos = EB::Position.new(page, offset)
-                print @cgi.header( {'type' => 'Content-Type: image/bmp'} )
+                print @cgi.header( {'type' => 'image/bmp'} )
                 b.read_colorgraphic(pos) do |data|
                         print data
                 end
@@ -210,7 +211,7 @@ class LetMeSee
                 b.bind(self.bookpath[book])
                 b.set(self.bookid[book])
                 pos = EB::Position.new(page, offset)
-                print @cgi.header( {'type' => 'Content-Type: image/jpeg'} )
+                print @cgi.header( {'type' => 'image/jpeg'} )
                 b.read_colorgraphic(pos) do |data|
                         print data
                 end
@@ -223,7 +224,7 @@ class LetMeSee
                 b.set(self.bookid[book])
                 pos1 = EB::Position.new(page, offset)
                 pos2 = EB::Position.new(page2, offset2)
-                print @cgi.header( {'type' => 'Content-Type: audio/wav'} )
+                print @cgi.header( {'type' => 'audio/wav'} )
                 b.read_wavedata(pos1, pos2) do |data|
                         print data
                 end

@@ -1,6 +1,8 @@
 2003-10-20  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb: Use erblight if erb is unavailable.
+	* letmesee.rb: Use erblight if erb is unavailable. Fix
+	content-type header for binary data.
+
 	* index.rb: Add charset header.
 
 2003-10-17  Kazuhiko  <kazuhiko@fdiary.net>

@@ -141,7 +141,9 @@ class LetMeSee
 	end
 
 	# リファレンスの表示等
-	def content (book, page, offset)
+	def content (book)
+		page = @cgi.params['page'][0].to_i
+		offset = @cgi.params['offset'][0].to_i
 		b = EB::Book.new
 		b.bind(self.bookpath[book])
 		b.hookset = self.hookset(book)

@@ -1,3 +1,7 @@
+2003-01-27  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.conf.sample: Add tdiary-compatible settings.
+
 2003-01-24  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rhtml.ja: Display usage on startup.

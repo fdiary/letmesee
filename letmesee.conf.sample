@@ -1,5 +1,5 @@
 #
-# let me see... configuration file $Revision: 1.3 $
+# let me see... configuration file $Revision: 1.4 $
 #
 
 # 辞書のあるディレクトリ【必須】
@@ -12,12 +12,12 @@
 # 以下の項目は全てオプションです。
 
 # 外字のサイズ
-#   16/24/30/48 のいずれかを指定してください
+#   16/24/30/48 のいずれかを指定してください。
 @fontsize = 16
 
 # リンク画像もインライン表示するかどうか (true or false)
 #   EPWING 辞書では、インライン画像とリンク画像の違いがありますが、リン
-#   ク画像もブラウザ上でインライン表示させるなら true を指定してください 
+#   ク画像もブラウザ上でインライン表示させるなら true を指定してください。
 @force_inline = false
 
 # テーマ名 (もしくは CSS の URL) の指定
@@ -26,12 +26,14 @@
 #   き換えて、好みのデザインにできます。theme ディレクトリの下には、標準
 #   添付のテーマ (default) がありますので、参考にしてください。
 #   もちろん、自分でスタイルシートを書いてもかまいません。その場合は
-#   @themeには '' (空文字列) を指定し、@css に CSS ファイルの URL を記述
+#   @themeには '' (空文字列) を指定し、@css に CSS ファイルの URL を記述
 #   します。
 @theme = 'default'
 @css = ''
 
 # tDiary テーマ互換モード
-#   tDiary (http://www.tdiary.net/) のテーマを流用する場合は、行頭の '#' 
-#   を外してください。
-#require 'misc/tdiarykit.rb'
+#   tDiary (http://www.tdiary.net/) のテーマを流用する場合は、行頭の '#'
+#   を外してください。辞書単位が日記の日単位相当になり、見出しの先頭が日
+#   記の「セクションアンカー」相当になります。
+#@class_book = 'day'
+#@section_anchor = '<span class="sanchor">_</span>'

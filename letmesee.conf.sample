@@ -1,12 +1,15 @@
 #
-# let me see... configuration file $Revision: 1.8 $
+# let me see... configuration file $Revision: 1.9 $
 #
 
 # 辞書のあるディレクトリ【必須】
 #   辞書データの置いてあるディレクトリを列挙してください。
+#   書式: "辞書のあるディレクトリ" または
+#         ["辞書のあるディレクトリ", "Appendixのあるディレクトリ"]
 @dictlist = [
   "/usr/share/dict/srd-fpw",
   "/usr/share/dict/mypaedia",
+  ["/usr/share/dict/genius", "/usr/share/dict/appendix/genius2-1.1"]
 ]
 
 # 以下の項目は全てオプションです。

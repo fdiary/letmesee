@@ -72,18 +72,20 @@
 	end
         if (item.length != 0) then %>
           <hr>
-          <% case l.type
-            when 'menu', 'copyright' then %>
-              <h2><%= l.bookname[dict] %></h2>
-              <p class="content"><%= item.html_output %></p>
-	    <% when 'search', 'exactsearch', 'endsearch' then %>
-              <h2><%= l.bookname[dict] %> Hit:<%= item.length %></h2>
-              <% item.each do |item| %>
-		<h3><%= l.section_anchor %><%= item[0].html_output %></h3>
-		<p class="content"><%= item[1].html_output %></p>
-	      <% end
-	  end
-	end
+	  <div class="<%= l.class_book %>">
+            <% case l.type
+              when 'menu', 'copyright' then %>
+                <h2><%= l.bookname[dict] %></h2>
+                <p class="content"><%= item.html_output %></p>
+	      <% when 'search', 'exactsearch', 'endsearch' then %>
+                <h2><%= l.bookname[dict] %> Hit:<%= item.length %></h2>
+                <% item.each do |item| %>
+		  <h3><%= l.section_anchor %><%= item[0].html_output %></h3>
+		  <p class="content"><%= item[1].html_output %></p>
+	        <% end
+	    end %>
+	  </div>
+	<% end
       end
     else %>
       <hr>

@@ -1,10 +1,10 @@
 <%
-item = content(book)
+item = content( book )
 if item then
 %>
     <hr class="sep">
     <div class="day">
-      <h2><span class="date"><%= bookname[book] %></span></h2>
+      <h2><span class="date"><%= dicts[book].title %></span></h2>
       <div class="body">
 	<div class="section">
 	  <p class="content"><%= html_output( item ) %></p>

@@ -43,10 +43,9 @@ end
 
 # let me see...
 class LetMeSee
-	attr_reader :dictlist, :dict, :query, :mode, :maxhit, :bookid, :book
-	attr_reader :bookname, :bookpath, :bookdir
+	attr_reader :dictlist, :dict, :query, :mode, :maxhit, :book
 	attr_reader :section_anchor
-	attr_reader :header, :footer, :index
+	attr_reader :header, :footer, :index, :dicts
 
 	PATH = File::dirname( __FILE__ )
 
@@ -58,22 +57,24 @@ class LetMeSee
 		@mode = @cgi.params['mode'][0]
 		@maxhit = @cgi.params['maxhit'][0].to_i
 		@book = @cgi.params['book'][0].to_i
-		@bookname = []		# eg. '広辞苑　第四版'
-		@bookpath = []		# eg. '/mnt/cdrom'
-		@bookdir = []		# eg. 'koujien'
-		@bookid = []		# subbook の値
 		@decoration = 0
-		@dictlist.each do |dict|
+		@dicts = []
+		@dictlist.each do |item|
+			if item.class == String
+				dict = item
+				appendix = nil
+			else
+				dict = item[0]
+				appendix = item[1]
+			end
 			b=EB::Book.new
-			begin
-				b.bind(dict)
-				0.upto(b.subbook_count-1) do |i|
-					@bookname.push(b.title(i))
-					@bookpath.push(dict)
-					@bookdir.push(b.directory(i))
-					@bookid.push(i)
-				end
-			rescue
+			b.bind(dict)
+			if EB::Book.method_defined?(:appendix_path=) && appendix
+				b.appendix_path = appendix
+			end
+			0.upto(b.subbook_count-1) do |i|
+				b.set(i)
+				@dicts.push b
 			end
 		end
 	end
@@ -134,56 +135,43 @@ class LetMeSee
 	end
 
 	# 検索 (完全一致/前方一致/後方一致)
-	def search (book)
-		b = EB::Book.new
-		begin
-			b.bind(self.bookpath[book])
-			b.hookset = self.hookset(book)
-			b.set(self.bookid[book])
-			Stem::stem( query ).split(/\|/).each do |i|
-				result = b.send(mode, i, maxhit ).uniq
-				return result if result.length > 0
-			end
-			return nil
-		rescue
+	def search ( book )
+		b = @dicts[book]
+		b.hookset = hookset(book)
+		Stem::stem( query ).split(/\|/).each do |i|
+			result = b.send(mode, i, maxhit ).uniq
+			return result if result.length > 0
 		end
+		return nil
 	end
 
 	# リファレンスの表示等
 	def content (book)
+		b = @dicts[book]
+		b.hookset = hookset(book)
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[book])
-		b.hookset = self.hookset(book)
-		b.set(self.bookid[book])
 		return b.content(EB::Position.new(page, offset))
 	end
 
 	# メニュー
 	def menu (book)
-		b = EB::Book.new
-		b.bind(self.bookpath[book])
-		b.hookset = self.hookset(book)
-		b.set(self.bookid[book])
+		b = @dicts[book]
+		b.hookset = hookset(book)
 		return b.menu if b.menu_available?
 	end
 
 	# 著作権表示
 	def copyright (book)
-		b = EB::Book.new
-		b.bind(self.bookpath[book])
-		b.hookset = self.hookset(book)
-		b.set(self.bookid[book])
+		b = @dicts[book]
+		b.hookset = hookset(book)
 		return b.copyright if b.copyright_available?
 	end
 
 	# 全角外字の出力
 	def gaiji_w
 		code = @cgi.params['code'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
+		b = @dicts[@book]
 		b.fontcode = @fontcode
 		print @cgi.header( {'type' => 'image/x-xbitmap'} )
 		print b.get_widefont(code).to_xbm
@@ -192,9 +180,7 @@ class LetMeSee
 	# 半角外字の出力
 	def gaiji_n
 		code = @cgi.params['code'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
+		b = @dicts[@book]
 		b.fontcode = @fontcode
 		print @cgi.header( {'type' => 'image/x-xbitmap'} )
 		print b.get_narrowfont(code).to_xbm
@@ -202,13 +188,11 @@ class LetMeSee
 
 	# 画像の出力
 	def mono_graphic
+		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
 		width = @cgi.params['width'][0].to_i
 		height = @cgi.params['height'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
 		pos = EB::Position.new(page, offset)
 		print @cgi.header( {'type' => 'image/bmp'} )
 		print b.read_monographic(pos, width, height) do |data|
@@ -216,11 +200,9 @@ class LetMeSee
 		end
 	end
 	def bmp
+		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
 		pos = EB::Position.new(page, offset)
 		print @cgi.header( {'type' => 'image/bmp'} )
 		b.read_colorgraphic(pos) do |data|
@@ -228,11 +210,9 @@ class LetMeSee
 		end
 	end
 	def jpeg
+		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
 		pos = EB::Position.new(page, offset)
 		print @cgi.header( {'type' => 'image/jpeg'} )
 		b.read_colorgraphic(pos) do |data|
@@ -242,13 +222,11 @@ class LetMeSee
 
 	# 音声の出力
 	def wave
+		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
 		page2 = @cgi.params['page2'][0].to_i
 		offset2 = @cgi.params['offset2'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
 		pos1 = EB::Position.new(page, offset)
 		pos2 = EB::Position.new(page2, offset2)
 		print @cgi.header( {'type' => 'audio/wav'} )
@@ -259,13 +237,11 @@ class LetMeSee
 
 	# 動画の出力
 	def mpeg
+		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
 		page2 = @cgi.params['page2'][0].to_i
 		offset2 = @cgi.params['offset2'][0].to_i
-		b = EB::Book.new
-		b.bind(self.bookpath[@book])
-		b.set(self.bookid[@book])
 		print @cgi.header( {'type' => 'video/mpeg'} )
 		b.read_mpeg(page, offset, page2, offset2) do |data|
 			print data
@@ -279,10 +255,10 @@ class LetMeSee
 			"\\<br\\>\n"
 		end
 		h.register(EB::HOOK_WIDE_FONT) do |eb2,argv|
-			'\<img src=\"' + @index + format('?book=%d&mode=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize_w, @fontsize)
+			'\<img src=\"' + @index + format('?book=%d;mode=gaiji_w;code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize_w, @fontsize)
 		end
 		h.register(EB::HOOK_NARROW_FONT) do |eb2,argv|
-			'\<img src=\"' + @index + format('?book=%d&mode=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize_n, @fontsize)
+			'\<img src=\"' + @index + format('?book=%d;mode=gaiji_n;code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize_n, @fontsize)
 		end
 		h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
 			'\<strong\>'
@@ -308,9 +284,9 @@ class LetMeSee
 		h.register(EB::HOOK_END_REFERENCE) do |eb2,argv|
 			dictlist = ''
 			self.dict.each do |dict|
-				dictlist += "&dict=#{dict.to_i}"
+				dictlist += ";dict=#{dict.to_i}"
 			end
-			format('\</reference book=%d&page=%d&offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
+			format('\</reference book=%d;page=%d;offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
 		end
 		h.register(EB::HOOK_BEGIN_CANDIDATE) do |eb2,argv|
 			'\<span class=\"reference\"\>\<reference\>'
@@ -318,28 +294,28 @@ class LetMeSee
 		h.register(EB::HOOK_END_CANDIDATE_GROUP) do |eb2,argv|
 			dictlist = ''
 			self.dict.each do |dict|
-				dictlist += "&dict=#{dict.to_i}"
+				dictlist += ";dict=#{dict.to_i}"
 			end
-			format('\</reference book=%d&page=%d&offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
+			format('\</reference book=%d;page=%d;offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
 		end
 		h.register(EB::HOOK_BEGIN_MONO_GRAPHIC) do |eb2,argv|
-			format('\<mono_graphic width=%d&height=%d\>', argv[3], argv[2])
+			format('\<mono_graphic width=%d;height=%d\>', argv[3], argv[2])
 		end
 		h.register(EB::HOOK_END_MONO_GRAPHIC) do |eb2,argv|
-			format('\</mono_graphic book=%d&page=%d&offset=%d\>',book, argv[1], argv[2])
+			format('\</mono_graphic book=%d;page=%d;offset=%d\>',book, argv[1], argv[2])
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_BMP) do |eb2,argv|
 			if @force_inline
-				'\<img src=\"' + @index + format('?mode=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+				'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
 			else
-				'\<a href=\"' + @index + format('?mode=bmp&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+				'\<a href=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\"\>[画像] ',book, argv[2], argv[3])
 			end
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_JPEG) do |eb2,argv|
 			if @force_inline
-				'\<img src=\"' + @index + format('?mode=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+				'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
 			else
-				'\<a href=\"' + @index + format('?mode=jpeg&book=%d&page=%d&offset=%d\"\>[画像] ',book, argv[2], argv[3])
+				'\<a href=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\"\>[画像] ',book, argv[2], argv[3])
 			end
 		end
 		h.register(EB::HOOK_END_COLOR_GRAPHIC) do |eb2,argv|
@@ -348,19 +324,19 @@ class LetMeSee
 			end
 		end
 		h.register(EB::HOOK_BEGIN_IN_COLOR_BMP) do |eb2,argv|
-			'\<img src=\"' + @index + format('?mode=bmp&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+			'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
 		end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_BMP)
 		h.register(EB::HOOK_BEGIN_IN_COLOR_JPEG) do |eb2,argv|
-			'\<img src=\"' + @index + format('?mode=jpeg&book=%d&page=%d&offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+			'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
 		end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_JPEG)
 		h.register(EB::HOOK_BEGIN_WAVE) do |eb2,argv|
-			'\<a href=\"' + @index + format('?mode=wave&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[音声] ',book, argv[2], argv[3], argv[4], argv[5])
+			'\<a href=\"' + @index + format('?mode=wave;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[音声] ',book, argv[2], argv[3], argv[4], argv[5])
 		end
 		h.register(EB::HOOK_END_WAVE) do |eb2,argv|
 			'\</a\>'
 		end
 		h.register(EB::HOOK_BEGIN_MPEG) do |eb2,argv|
-			'\<a href=\"' + @index + format('?mode=mpeg&book=%d&page=%d&offset=%d&page2=%d&offset2=%d\"\>[動画] ',book, argv[2], argv[3], argv[4], argv[5])
+			'\<a href=\"' + @index + format('?mode=mpeg;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[動画] ',book, argv[2], argv[3], argv[4], argv[5])
 		end
 		h.register(EB::HOOK_END_MPEG) do |eb2,argv|
 			'\</a\>'

@@ -1,12 +1,12 @@
 <%
-dict.each do |dict|
-        dict = dict.to_i
-	item = search( dict )
+dict.each do |book|
+        book = book.to_i
+	item = search( book )
         if (item && item.length != 0) then
 %>
     <hr class="sep">
     <div class="day">
-      <h2><span class="date"><%= bookname[dict] %> Hit:<%= item.length %></span></h2>
+      <h2><span class="date"><%= dicts[book].title %> Hit:<%= item.length %></span></h2>
       <div class="body">
 <%
 		item.each do |item|

@@ -304,10 +304,10 @@ class LetMeSee
     end
     h.register(EB::HOOK_BEGIN_IN_COLOR_BMP) do |eb2,argv|
       format('\<img src=\"extract.rb?type=bmp&book=%d&page=%d&offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
-    end if defined?(EB::HOOK_BEGIN_IN_COLOR_BMP)
+    end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_BMP)
     h.register(EB::HOOK_BEGIN_IN_COLOR_JPEG) do |eb2,argv|
       format('\<img src=\"extract.rb?type=jpeg&book=%d&page=%d&offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
-    end if defined?(EB::HOOK_BEGIN_IN_COLOR_JPEG)
+    end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_JPEG)
     h.register(EB::HOOK_END_IN_COLOR_GRAPHIC) do |eb2,argv|
       '\</a\>'
     end

@@ -1,3 +1,8 @@
+2003-04-09  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb (LetMeSee::hookset): Check existence of
+	'HOOK_BEGIN_IN_COLOR_BMP' and 'HOOK_BEGIN_IN_COLOR_JPEG'.
+
 2003-03-04  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rb: Rename from 'index.rhtml.ja'. 

@@ -16,7 +16,7 @@
     <form method="POST" action="./">
       <ul>
 	<% 0.upto(l.bookname.size - 1) do |i| %>
-	  <li><input type="checkbox" name="dict" value="<%= l.bookpath[i] %>/<%= l.bookdir[i] %>" checked><%= l.bookname[i] %></li>
+	  <li><input type="checkbox" name="dict" value="<%= i %>" <%= "checked" if (l.dict.include?(i.to_s) or !l.type) %>><%= l.bookname[i] %></li>
 	<% end %>
       </ul>
       <div>
@@ -39,12 +39,13 @@
 	</select>
       </div>
       <% if ((l.query != '') and (l.dict.size != 0)) then
-	0.upto(l.bookname.size - 1) do |i|
-	  items = l.search(l.bookpath[i], l.bookdir[i])
+	l.dict.each do |dict|
+	  dict = dict.to_i
+	  items = l.search(l.bookpath[dict], l.bookdir[dict])
 	  if (items.size != 0) then
       %>
 	<hr>
-	<p><strong><%= l.bookname[i] %></strong> Hit: <%= items.size %></p>
+	<p><strong><%= l.bookname[dict] %></strong> Hit: <%= items.size %></p>
       <% items.each do |item| %>
 	<p><strong><%= item[0].html_output %></strong></p>
 	<p><%= item[1].html_output %></p>

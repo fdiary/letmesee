@@ -1,3 +1,21 @@
+2004-05-02  Yoshinori K. OKUJI  <okuji@enbug.org>
+
+	* letmesee.rb (LetMeSee::spell_check): New method.
+	(LetMeSee::num_columns): New attr reader.
+	(LetMeSee::ispell_command): Likewise.
+	(LetMeSee::ispell_dict_list): Likewise.
+	(LetMeSee::load_conf): Initialize @num_columns,
+	@ispell_command and @ispell_dict_list if not initialized.
+	
+	* skel/search.rhtml: Add a result of spell checking at the
+	bottom.
+
+	* skel/header.rhtml: Use a table for the list of dictionaries.
+
+	* letmesee.conf.sample (@num_columns): New variable. 
+	(@ispell_command): Likewise.
+	(@ispell_dict_list): Likewise.
+
 2004-03-23  YAMADA Kazushige <kazusige@pb3.so-net.ne.jp>
 
 	* letmesee.rb (LetMeSee::initialize): bind each subbook.

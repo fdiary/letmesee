@@ -8,13 +8,7 @@
   </head>
   <body>
     <%= header %>
-    <p>辞書一覧</p>
     <form method="get" action="<%= index %>">
-      <ul>
-<% dicts.each_index do |i| %>
-	<li><input type="checkbox" name="dict" value="<%= i %>"<%= if (dict.include?(i.to_s) or dict.length == 0); " checked" else "" end %>><%= dicts[i].title %></li>
-<% end %>
-      </ul>
       <div>
 	<input name="query" size="20" value="<%= if query then query else '' end %>">
 	<input type="submit" value="検索">
@@ -33,4 +27,30 @@
 	  <option value="50">50</option>
 	</select>
       </div>
+      <p>辞書一覧</p>
+      <table cellpadding="0" width="100%">
+<%
+0.step(dicts.length - 1, num_columns) do |i|
+%>
+        <tr>
+<%
+        0.upto(num_columns - 1) do |j|
+%>
+	  <td>
+<%
+                if i + j < dicts.length
+%>
+	    <input type="checkbox" name="dict" value="<%= i + j %>"<%= if (dict.include?((i + j).to_s) or dict.length == 0); " checked" else "" end %>><%= dicts[i + j].title %>
+<%
+                end
+%>
+          </td>
+<%
+        end
+%>
+        </tr>
+<%
+end
+%>
+      </table>
     </form>

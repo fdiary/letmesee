@@ -28,7 +28,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20040323'
+LetMeSee_VERSION = '1.1.20040502'
 
 # enhanced CGI class
 class CGI
@@ -46,6 +46,7 @@ class LetMeSee
 	attr_reader :dictlist, :dict, :query, :mode, :maxhit, :book
 	attr_reader :section_anchor
 	attr_reader :header, :footer, :index, :dicts
+	attr_reader :num_columns, :ispell_command, :ispell_dict_list
 
 	PATH = File::dirname( __FILE__ )
 
@@ -101,6 +102,9 @@ class LetMeSee
 
 	def load_conf
 		eval( File::open( "#{PATH}/letmesee.conf" ) { |f| f.read }.untaint )
+		@num_columns = 3 unless @num_columns
+		@ispell_command = "ispell" unless @ispell_command
+		@ispell_dict_list = ['american'] unless @ispell_dict_list
 		@fontsize = 16 unless @fontsize
 		case @fontsize
 		when 16
@@ -134,6 +138,29 @@ class LetMeSee
       <meta http-equiv="content-style-type" content="text/css">
       <link rel="stylesheet" href="#{css}" type="text/css" media="all">
 		CSS
+	end
+
+	# スペル・チェック
+	def spell_check (word, dict)
+		begin
+			result = nil
+			IO.popen("#{@ispell_command} -a -m -C -d #{dict}", 'r+') do |io|
+				io.write("#{word}\n")
+				io.close_write()
+				io.gets() # Ignore this header line.
+				result = io.read()
+			end
+			if $? == 0
+				if /\A\+ (.*)/ =~ result
+					root_word = $1
+					return [root_word.downcase]
+				elsif /\A\&[^:]*: (.*)/ =~ result
+					words = $1
+					return words.split(/[\n,]\s*/)
+				end
+			end
+		rescue
+		end
 	end
 
 	# 検索 (完全一致/前方一致/後方一致)

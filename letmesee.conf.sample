@@ -1,18 +1,33 @@
 #
-# let me see... configuration file $Revision: 1.9 $
+# let me see... configuration file $Revision: 1.10 $
 #
 
 # 辞書のあるディレクトリ【必須】
 #   辞書データの置いてあるディレクトリを列挙してください。
-#   書式: "辞書のあるディレクトリ" または
-#         ["辞書のあるディレクトリ", "Appendixのあるディレクトリ"]
+#   書式: '辞書のあるディレクトリ' または
+#         ['辞書のあるディレクトリ', 'Appendixのあるディレクトリ']
 @dictlist = [
-  "/usr/share/dict/srd-fpw",
-  "/usr/share/dict/mypaedia",
-  ["/usr/share/dict/genius", "/usr/share/dict/appendix/genius2-1.1"]
+  '/usr/share/dict/srd-fpw',
+  '/usr/share/dict/mypaedia',
+  ['/usr/share/dict/genius', '/usr/share/dict/appendix/genius2-1.1']
 ]
 
 # 以下の項目は全てオプションです。
+
+# 列の数
+#   辞書一覧に使用されるテーブルの列の数を指定します。
+@num_columns = 3
+
+# スペル・チェッカーのコマンド名
+#   ispellのコマンド名を指定してください。
+@ispell_command = 'ispell'
+
+# スペル・チェッカーの辞書
+#   ispellの辞書を列挙してください。
+@ispell_dict_list = [
+  'american',
+  'french',
+]
 
 # 外字のサイズ
 #   16/24/30/48 のいずれかを指定してください。

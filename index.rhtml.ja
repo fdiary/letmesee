@@ -20,7 +20,7 @@
     <form method="GET" action="./">
       <ul>
 	<% 0.upto(l.bookname.size - 1) do |i| %>
-	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or l.dict.length == 0); " checked" else "" end %>><%= l.bookname[i] %></li>
+	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or l.dict.length == 0); " checked" else "" end %>><%= l.bookname[i] %> <a href="./?dict=<%= i %>&amp;type=menu">[メニュー]</a></li>
 	<% end %>
       </ul>
       <div>

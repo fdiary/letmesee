@@ -15,7 +15,7 @@
   <body>
     <h1><img src="logo.png" alt="let me see..." width="309" height="90"></h1>
     <p><strong>辑今办枉</strong></p>
-    <form method="POST" action="./">
+    <form method="GET" action="./">
       <ul>
 	<% 0.upto(l.bookname.size - 1) do |i| %>
 	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or !l.type); " checked" else "" end %>><%= l.bookname[i] %></li>
@@ -29,9 +29,9 @@
       <div>
 	浮瑚数恕¨
 	<select name="type">
-	  <option value="exactsearch">窗链办米</option>
-	  <option selected value="search">涟数办米</option>
-	  <option value="endsearch">稿数办米</option>
+	  <option value="exactsearch" <%= if (l.type == "exactsearch"); "selected" end %>>窗链办米</option>
+	  <option value="search" <%= if (l.type == "search" or !l.type); "selected" end %>>涟数办米</option>
+	  <option value="endsearch" <%= if (l.type == "endsearch"); "selected" end %>>稿数办米</option>
 	</select>
 	　辑今髓の呵络ヒット眶¨
 	<select name="maxhit">
@@ -43,19 +43,24 @@
       <% if ((l.query != '') and (l.dict.size != 0)) then
 	l.dict.each do |dict|
 	  dict = dict.to_i
-	  items = l.search(l.bookpath[dict], l.bookdir[dict])
-	  if (items.size != 0) then
-      %>
-	<hr>
-	<p class="book"><%= l.bookname[dict] %> Hit: <%= items.size %></p>
-      <% items.each do |item| %>
-	<p class="heading"><%= item[0].html_output %></p>
-	<p class="content"><%= item[1].html_output %></p>
-      <% end %>
+	  items = l.search(dict)
+	  if (items.size != 0) then %>
+	    <hr>
+	    <p class="book"><%= l.bookname[dict] %> Hit:<%= items.size %></p>
+	    <% items.each do |item| %>
+	      <p class="heading"><%= item[0].html_output %></p>
+	      <p class="content"><%= item[1].html_output %></p>
+	    <% end
+	  end
+	end
+      elsif (l.type == 'reference') then
+	item = l.content(l.book, l.page, l.offset)
+	if item then %>
+	  <hr>
+	  <p class="book"><%= l.bookname[l.book] %></p>
+	  <p class="content"><%= item.html_output %></p>
 	<% end
-	end
-	end
-      %>
+      end %>
     </form>
     <hr>
     <p class="footer">

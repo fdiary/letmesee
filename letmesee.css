@@ -29,3 +29,7 @@ p.footer {
 	font-size: small;
 	margin-top: 0px;
 }
+
+span.reference {
+	font-style: italic;
+}

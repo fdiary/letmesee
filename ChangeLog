@@ -1,3 +1,9 @@
+2003-01-19  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* index.rhtml.ja: Preserve search mode. Support reference.
+	* letmesee.rb: Revise for reference etc.
+	* letmesee.css (span.reference): New entry.
+
 2001-10-09  YAMASHITA Junji <ysjj@unixuser.org>
 
 	* index.rhtml.ja: Check the existence of ENV['PATH_TRANSLATED'].

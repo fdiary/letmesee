@@ -3,6 +3,7 @@
 	* index.rhtml.ja: Preserve search mode. Support reference.
 	* letmesee.rb: Revise for reference etc.
 	* letmesee.css (span.reference): New entry.
+	(span.nonewline): Ditto.
 
 2001-10-09  YAMASHITA Junji <ysjj@unixuser.org>
 

@@ -147,7 +147,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: video/mpeg\n\n"
-    puts b.read_wavedata(page, offset, page2, offset2, self.stoplength * 10)
+    puts b.read_mpeg(page, offset, page2, offset2, self.stoplength * 10)
   end
 
   # 外字サイズのコード

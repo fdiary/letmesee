@@ -1,3 +1,7 @@
+2004-05-04  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* skel/header.rhtml, skel/search.rhtml: escape HTML.
+
 2004-05-02  Yoshinori K. OKUJI  <okuji@enbug.org>
 
 	* letmesee.rb (LetMeSee::spell_check): New method.

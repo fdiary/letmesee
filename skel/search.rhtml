@@ -45,7 +45,7 @@ if item_map.length != 0 then
             <p class="content">
 <%
                 item_list.each do |item|
-                        url = "#{index}?query=#{item}&mode=search&maxhit=#{maxhit}"
+                        url = "#{index}?query=#{CGI::escapeHTML(item)}&mode=search&maxhit=#{maxhit}"
                         dict.each_index do |i|
                                 url += "&dict=#{i}"
                         end

@@ -64,7 +64,7 @@
     </form>
     <hr>
     <p class="footer">
-      <a href="http://openlab.ring.gr.jp/edict/letmesee/"><img src="letmesee.png" alt="let me see..." width="88" height="31"></a> version <%= l.version %>.<br>
+      <a href="http://openlab.jp/edict/letmesee/"><img src="letmesee.png" alt="let me see..." width="88" height="31"></a> version <%= l.version %>.<br>
       Powered by <a href="http://www.ruby-lang.org/">Ruby</a> version <%= RUBY_VERSION %><% if /ruby/i =~ ENV['GATEWAY_INTERFACE'] %> with <a href="http://www.modruby.net/">mod_ruby</a><% end %>.
     </p>
   </body>

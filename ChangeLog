@@ -12,21 +12,21 @@
 	* letmesee.rb (LetMeSee#initialize): Explicitly convert 'query'
 	strings to euc.
 
-2001-10-07  Kazuhiko  <kazuhiko@ring.gr.jp>
+2001-10-07  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rhtml.ja: Revise for style sheet.
 	* letmesee.css: New file.
 	* logo.png: Ditto.
 	* letmesee.png: Ditto.
 
-2001-10-02  Kazuhiko  <kazuhiko@ring.gr.jp>
+2001-10-02  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee: Version 0.1.1.
 
 	* index.rhtml.ja: Rename from index.rhtml.  Fix problem in
 	selecting books.  Keep selected books in a result page.
 
-2001-10-01  Kazuhiko  <kazuhiko@ring.gr.jp>
+2001-10-01  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee: Version 0.1.
 
@@ -42,6 +42,6 @@
 	Use CGI.escapeHTML.
 	Replace \n with <br>.
 
-2001-09-30  Kazuhiko  <kazuhiko@ring.gr.jp>
+2001-09-30  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee: start development.

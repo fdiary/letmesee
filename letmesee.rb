@@ -82,10 +82,22 @@ class LetMeSee
   def hookset (book)
     h = EB::Hookset.new
     h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
-      "\<b\>"
+      '\<b\>'
     end
-    h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
-      "\</b\>"
+    h.register(EB::HOOK_END_EMPHASIS) do |eb2,argv|
+      '\</b\>'
+    end
+    h.register(EB::HOOK_BEGIN_SUBSCRIPT) do |eb2,argv|
+      '\<sub\>'
+    end
+    h.register(EB::HOOK_END_SUBSCRIPT) do |eb2,argv|
+      '\</sub\>'
+    end
+    h.register(EB::HOOK_BEGIN_SUPERSCRIPT) do |eb2,argv|
+      '\<sup\>'
+    end
+    h.register(EB::HOOK_END_SUPERSCRIPT) do |eb2,argv|
+      '\</sup\>'
     end
     h.register(EB::HOOK_BEGIN_REFERENCE) do |eb2,argv|
       '\<span class=\"reference\"\>\<a dummy\>'

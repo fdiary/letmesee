@@ -1,30 +1,11 @@
 letmesee.rb をできるだけ充実させて、index.rhtml は極力シンプルにする。
 
-eblook, ebhttpd のソースを元に、ruby-eb を拡張する。
-・外字の情報を <gaiji=h????> みたいに埋め込む。
-・参照は <reference=????:???>...</reference> みたいに埋め込む (eblook と
-  は参照情報の記述場所が逆なので注意)。
-・画像は <image=????:???> みたいに埋め込む。
-・音声は <sound=????:???> みたいに埋め込む。
-・動画は <movie=????:???> みたいに埋め込む。
-・条件検索および複合検索に対応させる。
+img.rb?book=X&subbook=X&type=gaijif&size=16&code=XXXX のような仕様で外字
+画像を返す gaiji.rb を作る。大きさも変化できるようにすべき？ (ついでにで
+きるだけ大きいサイズのビットマップからアンチエイリアスで縮小するとか？)
 
-gaiji.rb?path=/path/to/dict&subbook=?&code=???? のような書式で外字画像を
-返す gaiji.rb を作る。大きさも変化できるようにすべき？ (ついでにできるだ
-け大きいサイズのビットマップからアンチエイリアスで縮小するとか？)
-
-image.rb?path=/path/to/dict&subbook=?&page=????&offset=??? のような書式
-で画像を返す image.rb を作る (ebhttpd のように mono.rb と color.rb に分
-けるべき？)。
-
-同様に sound.rb や movie.rb を作る。
-
-これらの *.rb は、任意のファイルの任意の部分を取得できてしまうようなセキュ
-リティホールを生まないよう注意する (path に対して eb で bind できるかど
-うかチェックするだけでよい？)。
-
-参照情報を処理するのはおそらく index.rhtml とは別ファイルになる？
-もしくは index.rhtml&path=... みたいに処理する？
+img.rb?book=X&subbook=X&type=bmp&page=XXXX&offset=XXX のような仕様で画像
+を返す。同様に音声や動画などにも対応したい。
 
 アクセス制限は、http 側の枠組みですませる。
 

@@ -1,3 +1,11 @@
+2001-10-09  YAMASHITA Junji <ysjj@unixuser.org>
+
+	* index.rhtml.ja: Check the existence of ENV['PATH_TRANSLATED'].
+	Output not nil but "" when a 'dict' is not checked.
+
+	* letmesee.rb (LetMeSee#initialize): Explicitly convert 'query'
+	strings to euc.
+
 2001-10-07  Kazuhiko  <kazuhiko@ring.gr.jp>
 
 	* index.rhtml.ja: Revise for style sheet.

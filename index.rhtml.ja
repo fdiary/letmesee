@@ -1,5 +1,5 @@
 <%
-  $: << File::dirname( ENV['PATH_TRANSLATED'] )
+  $: << File::dirname( ENV['PATH_TRANSLATED'] ) if ENV['PATH_TRANSLATED']
   require 'letmesee.rb'
   l = LetMeSee::new
 %>
@@ -18,7 +18,7 @@
     <form method="POST" action="./">
       <ul>
 	<% 0.upto(l.bookname.size - 1) do |i| %>
-	  <li><input type="checkbox" name="dict" value="<%= i %>" <%= "checked" if (l.dict.include?(i.to_s) or !l.type) %>><%= l.bookname[i] %></li>
+	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or !l.type); " checked" else "" end %>><%= l.bookname[i] %></li>
 	<% end %>
       </ul>
       <div>

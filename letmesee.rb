@@ -1,5 +1,6 @@
 $KCODE = 'e'
 
+require 'nkf'
 require 'eb'
 require 'cgi'
 load 'config.rb'
@@ -28,7 +29,7 @@ class LetMeSee
 
   def initialize
     @cgi = CGI::new
-    @query = @cgi['query'][0] || ''
+    @query = NKF.nkf('-e', @cgi['query'][0] || '')
     @dict = @cgi['dict']
     @type = @cgi['type'][0]
     @maxhit = @cgi['maxhit'][0].to_i

@@ -6,6 +6,7 @@ body {
 p.book {
   background-color: #cccccc;
   font-weight: bold;
+  font-size: large;
   margin-top: 0.2em;
   margin-bottom: 0.2em;
   border-style: solid;
@@ -34,11 +35,6 @@ span.reference {
   font-style: italic;
 }
 
-span.nonewline {
-  white-space: nowrap;
-}
-
-strong {
-  font-weight: bold;
+strong.emphasis {
   color: red;
 }

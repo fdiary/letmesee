@@ -1,8 +1,9 @@
 <%
   $: << File::dirname( ENV['PATH_TRANSLATED'] ) if ENV['PATH_TRANSLATED']
-  require 'letmesee.rb'
-  l = LetMeSee::new
   ERuby.charset = "euc-jp"
+  require 'letmesee.rb'
+  begin
+  l = LetMeSee::new
 %>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
         "http://www.w3.org/TR/html4/strict.dtd">
@@ -70,3 +71,24 @@
     </p>
   </body>
 </html>
+<%
+  rescue Exception
+  $defout.cancel
+%>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+        "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
+    <title>let me see...</title>
+  </head>
+  <body>
+    <p>
+      <%= "#$! (#{$!.type})".gsub(/</, '&lt;').gsub(/>/, '&gt;') %>
+    </p>
+    <p>
+      <%= $@.join('<br>') %>
+    </p>
+  </body>
+</html>
+<% end %>

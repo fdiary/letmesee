@@ -1,3 +1,9 @@
+2003-01-20  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* index.rhtml.ja: Add error message.
+	* letmesee.css: Remove 'span.nonewline'
+	* letmesee.rb (LetMeSee::hookset): Remove hooks for NO_NEWLINE.
+
 2003-01-20  OBATA Takuya <den@studio-sbs.org>
 
 	* index.rhtml.ja: Add 'ERuby.charset = "euc-jp"'.

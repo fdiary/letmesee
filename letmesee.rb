@@ -171,10 +171,10 @@ class LetMeSee
       format('\<img src=\"extract.rb?book=%d&type=gaiji_w&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], self.fontsize, self.fontsize)
     end
     h.register(EB::HOOK_NARROW_FONT) do |eb2,argv|
-      format('\<img src=\"extract.rb?book=%d&type=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], self.fontsize/2, self.fontsize)
+      format('\<img src=\"extract.rb?book=%d&type=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], self.fontsize / 2, self.fontsize)
     end
     h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
-      '\<strong\>'
+      '\<strong class=\"emphasis\"\>'
     end
     h.register(EB::HOOK_END_EMPHASIS) do |eb2,argv|
       '\</strong\>'
@@ -190,12 +190,6 @@ class LetMeSee
     end
     h.register(EB::HOOK_END_SUPERSCRIPT) do |eb2,argv|
       '\</sup\>'
-    end
-    h.register(EB::HOOK_BEGIN_NO_NEWLINE) do |eb2,argv|
-      '\<span class=\"nonewline\"\>'
-    end
-    h.register(EB::HOOK_END_NO_NEWLINE) do |eb2,argv|
-      '\</span\>'
     end
     h.register(EB::HOOK_BEGIN_REFERENCE) do |eb2,argv|
       '\<span class=\"reference\"\>\<reference\>'

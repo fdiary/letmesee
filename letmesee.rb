@@ -34,8 +34,8 @@ end
 class LetMeSee
   attr_reader :dictlist, :dict, :query, :mode, :maxhit, :bookid, :book, :page
   attr_reader :offset, :bookname, :bookpath, :bookdir, :code
-  attr_reader :width, :height, :page2, :offset2, :class_book, :section_anchor
-  attr_reader :header, :footer
+  attr_reader :width, :height, :page2, :offset2, :section_anchor
+  attr_reader :header, :footer, :index
 
   PATH = File::dirname( __FILE__ )
 
@@ -87,8 +87,8 @@ class LetMeSee
     @force_inline = false if !@force_inline
     @header = '' if !@header
     @footer = '' if !@footer
+    @index = './' if !@index
     @theme = 'default' if !@theme && !@css
-    @class_book = 'book' if !@class_book
     @section_anchor = '' if !@section_anchor
   end
 

@@ -29,7 +29,7 @@
   <body>
     <%= l.header %>
     <p>¼­½ñ°ìÍ÷</p>
-    <form method="GET" action="./">
+    <form method="get" action="<%= l.index %>">
       <ul>
 	<% 0.upto(l.bookname.length - 1) do |i| %>
 	  <li><input type="checkbox" name="dict" value="<%= i %>"<%= if (l.dict.include?(i.to_s) or l.dict.length == 0); " checked" else "" end %>><%= l.bookname[i] %></li>

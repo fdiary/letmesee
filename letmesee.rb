@@ -211,7 +211,7 @@ class LetMeSee
       format('\<img src=\"extract.rb?book=%d&type=gaiji_n&code=%d\" alt=\"_\" width=\"%d\" height=\"%d\"\>',book, argv[0], @fontsize / 2, @fontsize)
     end
     h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
-      '\<strong class=\"emphasis\"\>'
+      '\<strong\>'
     end
     h.register(EB::HOOK_END_EMPHASIS) do |eb2,argv|
       '\</strong\>'

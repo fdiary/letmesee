@@ -69,7 +69,7 @@ class LetMeSee
 			end
 			b=EB::Book.new
 			b.bind(dict)
-			if EB::Book.method_defined?(:appendix_path=) && appendix
+			if EB::RUBYEB_VERSION >= '2.5' && appendix
 				b.appendix_path = appendix
 			end
 			0.upto(b.subbook_count-1) do |i|

@@ -1,6 +1,7 @@
 2003-04-15  Takashi NEMOTO  <tnemoto@mvi.biglobe.ne.jp>
 
 	* Makefile (FILES): Rename index.rhtml.ja => index.rb
+	* theme/default/README: Copy from letmesee-1.0 archive
 
 2003-04-09  Kazuhiko  <kazuhiko@fdiary.net>
 

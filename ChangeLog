@@ -1,3 +1,7 @@
+2003-01-20  OBATA Takuya <den@studio-sbs.org>
+
+	* index.rhtml.ja: Add 'ERuby.charset = "euc-jp"'.
+
 2003-01-19  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb: Image, Audio, and Video support.

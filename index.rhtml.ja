@@ -2,6 +2,7 @@
   $: << File::dirname( ENV['PATH_TRANSLATED'] ) if ENV['PATH_TRANSLATED']
   require 'letmesee.rb'
   l = LetMeSee::new
+  ERuby.charset = "euc-jp"
 %>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
         "http://www.w3.org/TR/html4/strict.dtd">

@@ -2,7 +2,7 @@ NAME = letmesee
 VERSION = `grep '^LetMeSee_VERSION' letmesee.rb | sed -e 's/.* //' -e "s/'//g"`
 
 FILES =  AUTHORS ChangeLog COPYING INSTALL NEWS README TODO logo.png
-FILES += letmesee.conf.sample dot.htaccess index.rhtml.ja letmesee.rb
+FILES += letmesee.conf.sample dot.htaccess index.rb letmesee.rb
 FILES += extract.rb
 THEME_FILES = README default.css
 

@@ -1,3 +1,7 @@
+2003-04-15  Takashi NEMOTO  <tnemoto@mvi.biglobe.ne.jp>
+
+	* Makefile (FILES): Rename index.rhtml.ja => index.rb
+
 2003-04-09  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb (LetMeSee::hookset): Check existence of

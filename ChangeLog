@@ -1,17 +1,16 @@
 2003-01-19  Kazuhiko  <kazuhiko@fdiary.net>
 
+	* letmesee.rb: Image, Audio, and Video support.
+
 	* dot.htaccess: Revise for *.rb cgi script.
 
 	* config.rb.sample: $xxxx -> @xxxx
-
 	* letmesee.rb (LetMeSee::initialize): New array '@bookid[]' for
 	record subbook id of each dictionary.
-	(LetMeSee::gaiji_w): New function.
-	(LetMeSee::gaiji_n): Ditto.
 	(LetMeSee::hookset): Revise for gaiji support.
 	(LetMeSee::load_conf): New function.
 
-	* img.rb: New file.
+	* extract.rb: New file.
 
 	* index.rhtml.ja: Preserve search mode. Support reference.
 	* letmesee.rb: Revise for reference etc.

@@ -2,6 +2,7 @@
 
 	* letmesee: Version 1.0.1.
 
+	* extract.rb: 'type' -> 'mode'
 	* letmesee.rb: New variable '@index'.
 
 2003-10-13  Kazuhiko  <kazuhiko@fdiary.net>

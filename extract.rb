@@ -2,7 +2,7 @@
 begin
   require 'letmesee.rb'
   l = LetMeSee::new
-  case l.type
+  case l.mode
     when 'gaiji_w' then l.gaiji_w(l.book, l.code)
     when 'gaiji_n' then l.gaiji_n(l.book, l.code)
     when 'mono_graphic' then l.mono_graphic(l.book, l.page, l.offset, l.width, l.height)

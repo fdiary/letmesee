@@ -4,7 +4,7 @@ require 'nkf'
 require 'eb'
 require 'cgi'
 
-LetMeSee_VERSION = '0.2.0devel'
+LetMeSee_VERSION = '1.0devel'
 
 # for HTML output
 class String
@@ -70,10 +70,13 @@ class LetMeSee
     @fontsize = 16 unless @fontsize
     @force_inline = false unless @force_inline
     @fontcode = fontcode(@fontsize)
-    @theme = 'default' if not @theme and not @css
-    @class_book = 'book' if not @class_book
+    @theme = 'default' if !@theme && !@css
+    @class_book = 'book' if !@class_book
+    @section_anchor = '' if !@section_anchor
   end
 
+  def class_book; @class_book; end
+  def section_anchor; @section_anchor; end
   def theme_url; 'theme'; end
 
   def css_tag

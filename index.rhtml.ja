@@ -15,7 +15,7 @@
   </head>
   <body>
     <h1><img src="logo.png" alt="let me see..." width="309" height="90"></h1>
-    <p><strong>辞書一覧</strong></p>
+    <div>辞書一覧</div>
     <form method="GET" action="./">
       <ul>
 	<% 0.upto(l.bookname.size - 1) do |i| %>
@@ -76,10 +76,10 @@
 	  items = l.search(dict)
 	  if (items.size != 0) then %>
 	    <hr>
-	    <div class="<%= @class_book %>">
+	    <div class="<%= l.class_book %>">
 	    <h2><%= l.bookname[dict] %> Hit:<%= items.size %></h2>
 	    <% items.each do |item| %>
-	      <h3><span class="sanchor">_</span><%= item[0].html_output %></h3>
+	      <h3><%= l.section_anchor %><%= item[0].html_output %></h3>
 	      <p class="content"><%= item[1].html_output %></p>
 	    <% end %>
 	    </div>

@@ -1,3 +1,7 @@
+2003-10-29  Takashi NEMOTO  <tnemoto@mvi.biglobe.ne.jp>
+
+	* Makefile (FILES): Remove extract.rb from FILES list.
+
 2003-10-20  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb: More fix for valid html. Accurate gaiji image size.

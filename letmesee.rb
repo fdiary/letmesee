@@ -96,7 +96,7 @@ class LetMeSee
     b.set(self.bookid[book])
     b.fontcode = fontcode(self.fontsize)
     print "Content-Type: image/x-xbitmap\n\n"
-    puts b.get_widefont(code).to_xbm
+    print b.get_widefont(code).to_xbm
   end
 
   # 半角外字の出力
@@ -106,7 +106,7 @@ class LetMeSee
     b.set(self.bookid[book])
     b.fontcode = fontcode(self.fontsize)
     print "Content-Type: image/x-xbitmap\n\n"
-    puts b.get_narrowfont(code).to_xbm
+    print b.get_narrowfont(code).to_xbm
   end
 
   # 画像の出力
@@ -115,21 +115,21 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: image/bmp\n\n"
-    puts b.read_monographic(EB::Position.new(page, offset), width, height)
+    print b.read_monographic(EB::Position.new(page, offset), width, height)
   end
   def bmp (book, page, offset)
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: image/bmp\n\n"
-    puts b.read_colorgraphic(EB::Position.new(page, offset), self.stoplength)
+    print b.read_colorgraphic(EB::Position.new(page, offset), self.stoplength)
   end
   def jpeg (book, page, offset)
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: image/jpeg\n\n"
-    puts b.read_colorgraphic(EB::Position.new(page, offset), self.stoplength)
+    print b.read_colorgraphic(EB::Position.new(page, offset), self.stoplength)
   end
 
   # 音声の出力
@@ -138,7 +138,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: audio/wav\n\n"
-    puts b.read_wavedata(EB::Position.new(page, offset), EB::Position.new(page2, offset2), self.stoplength)
+    print b.read_wavedata(EB::Position.new(page, offset), EB::Position.new(page2, offset2), self.stoplength)
   end
 
   # 動画の出力
@@ -147,7 +147,7 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: video/mpeg\n\n"
-    # puts b.read_mpeg(page, offset, page2, offset2, self.stoplength)
+    # print b.read_mpeg(page, offset, page2, offset2, self.stoplength)
     # 今のところ↑これだと stoplength が大きいと動かないので↓こっちで...
     print File.new("#{bookpath[book]}/#{bookdir[book]}/movie/#{b.compose_mpegfilename(page, offset, page2, offset2)}").read
   end

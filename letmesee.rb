@@ -220,6 +220,16 @@ class LetMeSee
       end
       format('\</reference book=%d&page=%d&offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
     end
+    h.register(EB::HOOK_BEGIN_CANDIDATE) do |eb2,argv|
+      '\<span class=\"reference\"\>\<reference\>'
+    end
+    h.register(EB::HOOK_END_CANDIDATE_GROUP) do |eb2,argv|
+      dictlist = ''
+      self.dict.each do |dict|
+	dictlist += "&dict=#{dict.to_i}"
+      end
+      format('\</reference book=%d&page=%d&offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
+    end
     h.register(EB::HOOK_BEGIN_MONO_GRAPHIC) do |eb2,argv|
       format('\<mono_graphic width=%d&height=%d\>', argv[3], argv[2])
     end

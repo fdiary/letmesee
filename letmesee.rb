@@ -82,10 +82,10 @@ class LetMeSee
   def hookset (book)
     h = EB::Hookset.new
     h.register(EB::HOOK_BEGIN_EMPHASIS) do |eb2,argv|
-      '\<b\>'
+      '\<strong\>'
     end
     h.register(EB::HOOK_END_EMPHASIS) do |eb2,argv|
-      '\</b\>'
+      '\</strong\>'
     end
     h.register(EB::HOOK_BEGIN_SUBSCRIPT) do |eb2,argv|
       '\<sub\>'
@@ -107,7 +107,7 @@ class LetMeSee
       self.dict.each do |dict|
 	dictlist += "&dict=#{dict.to_i}"
       end
-      format('\</a href=?book=%d&type=reference&page=%d&offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
+      format('\</a href=\"./?book=%d&type=reference&page=%d&offset=%d%s\"\>\</span\>',book, argv[1], argv[2], dictlist)
     end
     return h
   end

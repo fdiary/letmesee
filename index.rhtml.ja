@@ -7,7 +7,7 @@
         "http://www.w3.org/TR/html4/strict.dtd">
 <html lang="ja">
   <head>
-    <meta http-equiv="contetn-type" content="text/html; charset=euc-jp">
+    <meta http-equiv="content-type" content="text/html; charset=euc-jp">
     <meta http-equiv="content-style-type" content="text/css" media="all">
     <link rel="stylesheet" href="letmesee.css" type="text/css" media="all">
     <title>let me see...</title>
@@ -29,9 +29,9 @@
       <div>
 	検索方法：
 	<select name="type">
-	  <option value="exactsearch" <%= if (l.type == "exactsearch"); "selected" end %>>完全一致</option>
-	  <option value="search" <%= if (l.type == "search" or !l.type); "selected" end %>>前方一致</option>
-	  <option value="endsearch" <%= if (l.type == "endsearch"); "selected" end %>>後方一致</option>
+	  <option value="exactsearch" <%= if (l.type == "exactsearch"); "selected" else "" end %>>完全一致</option>
+	  <option value="search" <%= if (l.type == "search" or !l.type); "selected" else "" end %>>前方一致</option>
+	  <option value="endsearch" <%= if (l.type == "endsearch"); "selected" else "" end %>>後方一致</option>
 	</select>
 	　辞書毎の最大ヒット数：
 	<select name="maxhit">

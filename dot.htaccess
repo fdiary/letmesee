@@ -1,0 +1,7 @@
+AddType application/x-httpd-eruby .rhtml
+Action application/x-httpd-eruby /cgi-bin/eruby.cgi
+DirectoryIndex index.rhtml
+
+<Files "config.rb">
+   deny from all
+</Files>

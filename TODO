@@ -1,0 +1,25 @@
+letmesee.rb をできるだけ充実させて、index.rhtml は極力シンプルにすること
+
+eblook, ebhttpd のソースを元に、ruby-eb を拡張する。
+・外字の情報を <gaiji=h????> みたいに埋め込む。
+・参照は <reference=????:???>...</reference> みたいに埋め込む (eblook と
+  は参照情報の記述場所が逆なので注意)。
+・画像は <image=????:???> みたいに埋め込む。
+・音声は <sound=????:???> みたいに埋め込む。
+・動画は <movie=????:???> みたいに埋め込む。
+
+gaiji.rb?path=/path/to/dict&subbook=?&code=???? のような書式で外字画像を
+返す gaiji.rb を作る。
+
+image.rb?path=/path/to/dict&subbook=?&page=????&offset=??? のような書式
+で画像を返す image.rb を作る (ebhttpd のように mono.rb と color.rb に分
+けるべき？)。
+
+同様に sound.rb や movie.rb を作る。
+
+これらの *.rb は、任意のファイルの任意の部分を取得できてしまうようなセキュ
+リティホールを生まないよう注意する (path に対して bind できるかどうかチェッ
+クするだけでよい？)。
+
+アクセス制限は、http 側の枠組みですませる。
+

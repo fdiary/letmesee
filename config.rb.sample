@@ -1,0 +1,9 @@
+$dictlist = [
+  "/usr/share/dict/koujien",
+  "/usr/share/dict/daijirin",
+  "/usr/share/dict/srd-fpw",
+  "/usr/share/dict/mypaedia",
+  "/usr/share/dict/daihyakka96",
+  "/usr/share/dict/readers",
+  "/usr/share/dict/chujiten",
+]

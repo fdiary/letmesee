@@ -3,7 +3,7 @@ body {
   color: black;
 }
 
-p.book {
+h2 {
   background-color: #cccccc;
   font-weight: bold;
   font-size: large;
@@ -14,7 +14,7 @@ p.book {
   border-width: 1px;
 }
 
-p.heading {
+h3 {
   border-style: solid;
   border-color: #aaaaaa;
   border-width: 0px 0px 1px 0px;
@@ -37,4 +37,8 @@ span.reference {
 
 strong.emphasis {
   color: red;
+}
+
+img { 
+  margin-bottom: -2px;
 }

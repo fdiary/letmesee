@@ -66,10 +66,26 @@ class LetMeSee
   end
 
   def load_conf
-    eval( File::open( "#{PATH}/config.rb" ){|f| f.read }.untaint )
+    eval( File::open( "#{PATH}/letmesee.conf" ){|f| f.read }.untaint )
     @fontsize = 16 unless @fontsize
     @force_inline = false unless @force_inline
     @fontcode = fontcode(@fontsize)
+    @theme = 'default' if not @theme and not @css
+    @class_book = 'book' if not @class_book
+  end
+
+  def theme_url; 'theme'; end
+
+  def css_tag
+    if @theme and @theme.length > 0 then
+      css = "#{theme_url}/#{@theme}/#{@theme}.css"
+    else
+      css = @css
+    end
+    <<-CSS
+      <meta http-equiv="content-style-type" content="text/css">
+      <link rel="stylesheet" href="#{css}" type="text/css" media="all">
+    CSS
   end
 
   # 浮瑚 (窗链办米/涟数办米/稿数办米)

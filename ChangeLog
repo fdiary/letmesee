@@ -1,5 +1,9 @@
 2003-01-24  Kazuhiko  <kazuhiko@fdiary.net>
 
+	* letmesee.rb (LetMeSee::load_conf): 'config.rb' -> 'letmesee.conf'
+
+	* letmesee.css: p.book -> h2, p.heading -> h3
+
 	* letmesee.rb: New customizable variable '@force_inline'
 
 2003-01-22  Kazuhiko  <kazuhiko@fdiary.net>

@@ -11,7 +11,7 @@ class String
   def html_output
     str = CGI.escapeHTML( self )
     str = str.gsub(/\\&lt;/, '<').gsub(/\\&gt;/, '>').gsub(/\\&quot;/, '"')
-    str = str.gsub(/<reference>(.+?)<\/reference ([^>]+)>/, '<a href="./?type=reference&\2\">\1</a>')
+    str = str.gsub(/<reference>(.+?)<\/reference ([^>]+)>/, '<a href="./?type=reference&\2">\1</a>')
     str = str.gsub(/<mono_graphic ([^>]+)>(.+?)<\/mono_graphic ([^>]+)>/){"<img src=\"./extract.rb?type=mono_graphic&#{$3}&#{$1}\">#{$2}</img>"}
     return str
   end
@@ -205,7 +205,7 @@ class LetMeSee
       self.dict.each do |dict|
 	dictlist += "&dict=#{dict.to_i}"
       end
-      format('\</reference book=%d&page=%d&offset=%d\>\</span\>',book, argv[1], argv[2], dictlist)
+      format('\</reference book=%d&page=%d&offset=%d%s\>\</span\>',book, argv[1], argv[2], dictlist)
     end
     h.register(EB::HOOK_BEGIN_MONO_GRAPHIC) do |eb2,argv|
       format('\<mono_graphic width=%d&height=%d\>', argv[3], argv[2])

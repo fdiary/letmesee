@@ -35,8 +35,8 @@
 	</select>
 	　辞書毎の最大ヒット数：
 	<select name="maxhit">
-	  <option value="10">10</option>
-	  <option selected value="20">20</option>
+	  <option selected value="10">10</option>
+	  <option value="20">20</option>
 	  <option value="50">50</option>
 	</select>
       </div>

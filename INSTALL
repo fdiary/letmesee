@@ -1,23 +1,14 @@
 ◇インストール
 
-'let me see...' は eruby および ruby-eb を使った CGI として実装されてい
-ます。実行するためには WWW サーバだけでなく、eruby および ruby-eb が必要
-です。
+'let me see...' は RubyEB および eruby を使った CGI として実装されていま
+す。実行するためには WWW サーバだけでなく、RubyEB および eruby が必要で
+す。
 
  ・ RubyEB の開発元
     http://rubyeb.sourceforge.net/
 
- ・ modruby.net: eruby の開発元
+ ・ eruby の開発元
     http://www.modruby.net/
-
-このドキュメントでは eruby のインストールについてまで解説していませんが、
-以下が参考になるでしょう。
-
- ・ Ruby Earrings: 平易な eRuby 解説
-    http://kahori.com/ruby/earrings/
-
- ・ 書籍「Ruby を 256 倍使うための本 網道編」(アスキー)
-    http://www.ascii.co.jp/books/detail/4-7561/4-7561-3823-3.html
 
 .htaccess ファイルのサンプルとして dot.htaccess を同梱してありますので、
 必要に応じて書き換えてください。

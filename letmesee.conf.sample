@@ -1,5 +1,5 @@
 #
-# let me see... configuration file $Revision: 1.5 $
+# let me see... configuration file $Revision: 1.6 $
 #
 
 # 辞書のあるディレクトリ【必須】
@@ -22,8 +22,9 @@
 
 # ヘッダ
 #   ページの先頭部分に埋め込まれる文を指定します。「HEADER」に挟まれた部
-#   分を書き換えて下さい。そのままの形で埋め込まれるので、HTMLタグが使え
-#   ます。また、文字列中にはeRubyタグが使用できます。
+#   分を書き換えて下さい。そのままの形で埋め込まれるので、HTML タグが使
+#   えます。また、文字列中には eRuby タグが使用できます。
+
 @header = <<HEADER
 <div><img src="logo.png" alt="let me see..." width="309" height="90"></div>
 <div>↑これはヘッダの例です。</div>
@@ -49,8 +50,7 @@ FOOTER
 @css = ''
 
 # tDiary テーマ互換モード
-#   tDiary (http://www.tdiary.net/) のテーマを流用する場合は、行頭の '#'
-#   を外してください。辞書単位が日記の日単位相当になり、見出しの先頭が日
-#   記の「セクションアンカー」相当になります。
-#@class_book = 'day'
-#@section_anchor = '<span class="sanchor">_</span>'
+#   tDiary (http://www.tdiary.net/) のテーマを使うための設定です。
+#   class が sanchor の span タグを使うと、テーマによっては自動的に画像
+#   によるアンカーが付くようになります。
+@section_anchor = '<span class="sanchor">_</span>'

@@ -1,3 +1,7 @@
+2003-10-14  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee: Version 1.0.1.
+
 2003-10-13  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rb: Fix a problem when a dictionary has no copyright

@@ -9,11 +9,13 @@
 
 ◇必要なもの
 
+eruby <http://www.modruby.net/>
+
 EB Library <http://www.sra.co.jp/people/m-kasahr/eb/>
   バージョン 3.2.3 以降
 
-ruby-eb <http://rubyeb.sourceforge.net/>
-  バージョン 2.0 以降
+RubyEB <http://rubyeb.sourceforge.net/>
+  バージョン 2.2 以降
 
 電子辞書
   EB Library の対応しているもの

@@ -1,3 +1,16 @@
+2003-02-03  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb: New variables '@header' and '@footer'.
+	(LetMeSee::mpeg): Use 'read_mpeg' again.
+	(LetMeSee::mono_graphic): Use iterator for safety.
+	(LetMeSee::bmp): Ditto.
+	(LetMeSee::jpeg): Ditto.
+	(LetMeSee::wave): Ditto.
+
+2003-01-29  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee: Version 1.0.
+
 2003-01-27  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.conf.sample: Add tdiary-compatible settings.

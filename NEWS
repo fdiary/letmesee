@@ -1,7 +1,12 @@
-* Changes in 0.2
+* Changes in 1.0
 
-** リンク、外字、画像、動画に対応
+** リンク、外字、画像、音声、動画に対応
 
-** config.rb の書式変更
-config.rb.sample を参照してください (従来 $dictlist となっていたものが 
-@dictlist になっています)。
+** メニュー検索、著作権表示に対応
+
+** 設定ファイルの名前および書式の変更
+ファイル名が config.rb から letmesee.conf に変更になりました。
+letmesee.conf.sample を参照してください (従来 $dictlist となっていたもの
+が @dictlist になっています)。
+
+** tDiary <http://www.tdiary.org/> のテーマに対応

@@ -10,21 +10,22 @@
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
 #
+
 $KCODE = 'e'
 
 require 'nkf'
 require 'eb'
 require 'cgi'
 
-LetMeSee_VERSION = '1.0devel'
+LetMeSee_VERSION = '1.0'
 
 # for HTML output
 class String
   def html_output
     str = CGI.escapeHTML( self )
     str = str.gsub(/\\&lt;/, '<').gsub(/\\&gt;/, '>').gsub(/\\&quot;/, '"')
-    str = str.gsub(/<reference>(.+?)<\/reference ([^>]+)>/, '<a href="./?type=reference&\2">\1</a>')
-    str = str.gsub(/<mono_graphic ([^>]+)>(.+?)<\/mono_graphic ([^>]+)>/){"<img src=\"./extract.rb?type=mono_graphic&#{$3}&#{$1}\">#{$2}</img>"}
+    str = str.gsub(/<reference>(.+?)<\/reference (.+?)>/, '<a href="./?type=reference&\2">\1</a>')
+    str = str.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/){"<img src=\"./extract.rb?type=mono_graphic&#{$3}&#{$1}\">#{$2}</img>"}
     return str
   end
 end
@@ -33,16 +34,17 @@ end
 class LetMeSee
   attr_reader :dictlist, :dict, :query, :type, :maxhit, :bookid, :book, :page
   attr_reader :offset, :bookname, :bookpath, :bookdir, :code
-  attr_reader :width, :height, :page2, :offset2
+  attr_reader :width, :height, :page2, :offset2, :class_book, :section_anchor
+  attr_reader :header, :footer
 
   PATH = File::dirname( __FILE__ )
 
-  def LetMeSee::version
+  def LetMeSee::LetMeSee_VERSION
     LetMeSee_VERSION
   end
 
   def version
-    LetMeSee::version
+    LetMeSee::LetMeSee_VERSION
   end
 
   def initialize
@@ -82,13 +84,14 @@ class LetMeSee
     @fontsize = 16 unless @fontsize
     @force_inline = false unless @force_inline
     @fontcode = fontcode(@fontsize)
+    @force_inline = false if !@force_inline
+    @header = '' if !@header
+    @footer = '' if !@footer
     @theme = 'default' if !@theme && !@css
     @class_book = 'book' if !@class_book
     @section_anchor = '' if !@section_anchor
   end
 
-  def class_book; @class_book; end
-  def section_anchor; @section_anchor; end
   def theme_url; 'theme'; end
 
   def css_tag
@@ -164,22 +167,31 @@ class LetMeSee
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
+    pos = EB::Position.new(page, offset)
     print "Content-Type: image/bmp\n\n"
-    print b.read_monographic(EB::Position.new(page, offset), width, height)
+    print b.read_monographic(pos, width, height) do |data|
+      print data
+    end
   end
   def bmp (book, page, offset)
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
+    pos = EB::Position.new(page, offset)
     print "Content-Type: image/bmp\n\n"
-    print b.read_colorgraphic(EB::Position.new(page, offset), @stoplength)
+    b.read_colorgraphic(pos) do |data|
+      print data
+    end
   end
   def jpeg (book, page, offset)
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
+    pos = EB::Position.new(page, offset)
     print "Content-Type: image/jpeg\n\n"
-    print b.read_colorgraphic(EB::Position.new(page, offset), @stoplength)
+    b.read_colorgraphic(pos) do |data|
+      print data
+    end
   end
 
   # 音声の出力
@@ -187,8 +199,12 @@ class LetMeSee
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
+    pos1 = EB::Position.new(page, offset)
+    pos2 = EB::Position.new(page2, offset2)
     print "Content-Type: audio/wav\n\n"
-    print b.read_wavedata(EB::Position.new(page, offset), EB::Position.new(page2, offset2), @stoplength)
+    b.read_wavedata(pos1, pos2) do |data|
+      print data
+    end
   end
 
   # 動画の出力
@@ -197,9 +213,9 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: video/mpeg\n\n"
-    # print b.read_mpeg(page, offset, page2, offset2, @stoplength)
-    # 今のところ↑これだと stoplength が大きいと動かないので↓こっちで...
-    print File.new("#{bookpath[book]}/#{bookdir[book]}/movie/#{b.compose_mpegfilename(page, offset, page2, offset2)}").read
+    b.read_mpeg(page, offset, page2, offset2) do |data|
+      print data
+    end
   end
 
   # 外字サイズのコード

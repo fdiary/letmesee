@@ -4,8 +4,8 @@
 ます。実行するためには WWW サーバだけでなく、eruby および ruby-eb が必要
 です。
 
- ・ ruby-eb の開発元
-    http://www.threeweb.ad.jp/~nyasu/software/ruby.html#rubyeb
+ ・ RubyEB の開発元
+    http://rubyeb.sourceforge.net/
 
  ・ modruby.net: eruby の開発元
     http://www.modruby.net/

@@ -1,5 +1,5 @@
 #
-# let me see... configuration file $Revision: 1.4 $
+# let me see... configuration file $Revision: 1.5 $
 #
 
 # 辞書のあるディレクトリ【必須】
@@ -19,6 +19,23 @@
 #   EPWING 辞書では、インライン画像とリンク画像の違いがありますが、リン
 #   ク画像もブラウザ上でインライン表示させるなら true を指定してください。
 @force_inline = false
+
+# ヘッダ
+#   ページの先頭部分に埋め込まれる文を指定します。「HEADER」に挟まれた部
+#   分を書き換えて下さい。そのままの形で埋め込まれるので、HTMLタグが使え
+#   ます。また、文字列中にはeRubyタグが使用できます。
+@header = <<HEADER
+<div><img src="logo.png" alt="let me see..." width="309" height="90"></div>
+<div>↑これはヘッダの例です。</div>
+HEADER
+
+# フッタ
+#   ヘッダ同様、ページの末尾に挿入される文字列を指定できます。
+#   「FOOTER」で挟まれた部分を書き換えてください。
+@footer = <<FOOTER
+<div>↓これはフッタの例です。letmesee.conf で自由に設定できます。</div>
+<div>あらかじめ <a href="README">README</a> には目を通すようにしてください。</div>
+FOOTER
 
 # テーマ名 (もしくは CSS の URL) の指定
 #   辞書のスタイルを決めるテーマ名もしくは CSS ファイルの URL を指定しま

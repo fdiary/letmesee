@@ -28,7 +28,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20040502'
+LetMeSee_VERSION = '1.1.20040504'
 
 # enhanced CGI class
 class CGI

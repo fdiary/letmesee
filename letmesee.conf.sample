@@ -1,5 +1,5 @@
 #
-# let me see... configuration file $Revision: 1.1 $
+# let me see... configuration file $Revision: 1.2 $
 #
 
 # 辞書のあるディレクトリ【必須】
@@ -34,4 +34,4 @@
 # tDiary テーマ互換モード
 #   tDiary (http://www.tdiary.net/) のテーマを流用する場合は、行頭の '#' 
 #   を外してください。
-#require 'tdiary_kit.rb'
+#require 'misc/tdiarykit.rb'

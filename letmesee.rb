@@ -63,12 +63,15 @@ class LetMeSee
 		@bookid = []		# subbook คฮรอ
 		@dictlist.each do |dict|
 			b=EB::Book.new
-			b.bind(dict)
-			0.upto(b.subbook_count-1) do |i|
-				@bookname.push(b.title(i))
-				@bookpath.push(dict)
-				@bookdir.push(b.directory(i))
-				@bookid.push(i)
+			begin
+				b.bind(dict)
+				0.upto(b.subbook_count-1) do |i|
+					@bookname.push(b.title(i))
+					@bookpath.push(dict)
+					@bookdir.push(b.directory(i))
+					@bookid.push(i)
+				end
+			rescue
 			end
 		end
 	end

@@ -58,6 +58,6 @@
       %>
     </form>
     <hr>
-    <div><a href="http://openlab.ring.gr.jp/edict/letmesee/"><img src="letmesee.png" alt="let me see..." width="88" size="31"></a> ver. <%= l.version %>.</div>
+    <div><a href="http://openlab.ring.gr.jp/edict/letmesee/"><img src="letmesee.png" alt="let me see..." width="88" height="31"></a> ver. <%= l.version %>.</div>
   </body>
 </html>

@@ -1,0 +1,12 @@
+2001-10-01  Kazuhiko  <kazuhiko@ring.gr.jp>
+
+	* dot.htaccess: Allow connection from localhost only as default.
+
+	* index.rhtml: Support forward and backward search.
+	Support max hits per dictionary.
+	Use CGI.escapeHTML.
+	Replace \n with <br>.
+
+2001-09-30  Kazuhiko  <kazuhiko@ring.gr.jp>
+
+	* letmesee: start development.

@@ -37,3 +37,8 @@ span.reference {
 span.nonewline {
   white-space: nowrap;
 }
+
+strong {
+  font-weight: bold;
+  color: red;
+}

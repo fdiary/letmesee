@@ -1,5 +1,8 @@
 2003-10-20  Kazuhiko  <kazuhiko@fdiary.net>
 
+	* letmesee.rb: More fix for valid html.
+	* extract.rb: Merged into index.rb.
+
 	* letmesee.rb: Use erblight if erb is unavailable. Fix
 	content-type header for binary data.
 

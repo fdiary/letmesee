@@ -11,6 +11,10 @@ begin
 			l = LetMeSee::new( @cgi, 'reference.rhtml' )
 			when 'search', 'exactsearch', 'endsearch'
 			l = LetMeSee::new( @cgi, 'search.rhtml' )
+			when 'gaiji_w', 'gaiji_n', 'mono_graphic', 'bmp', 'jpeg', 'wave', 'mpeg'
+			l = LetMeSee::new( @cgi, nil )
+			l.send( l.mode )
+			exit
 			else
 			l = LetMeSee::new( @cgi, 'help.rhtml' )
 		end
@@ -29,6 +33,8 @@ begin
 	head['Cache-Control'] = 'no-cache'
 	print @cgi.header( head )
 	print body
+rescue SystemExit
+	# normal exit for binary data
 rescue Exception
 	print "Content-Type: text/plain\n\n"
 	puts "#$! (#{$!.class})"

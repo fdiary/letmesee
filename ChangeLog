@@ -1,3 +1,8 @@
+2003-01-21  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb (LetMeSee::mpeg): Use 'compose_mpegfilename' instead
+	of 'read_mpeg'.
+
 2003-01-20  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* index.rhtml.ja: Add error message.

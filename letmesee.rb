@@ -147,7 +147,9 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.set(self.bookid[book])
     print "Content-Type: video/mpeg\n\n"
-    puts b.read_mpeg(page, offset, page2, offset2, self.stoplength*2)
+    # puts b.read_mpeg(page, offset, page2, offset2, self.stoplength)
+    # 今のところ↑これだと stoplength が大きいと動かないので↓こっちで...
+    print File.new("#{bookpath[book]}/#{bookdir[book]}/movie/#{b.compose_mpegfilename(page, offset, page2, offset2)}").read
   end
 
   # 外字サイズのコード

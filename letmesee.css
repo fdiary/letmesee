@@ -1,0 +1,26 @@
+body {
+	background-color: white;
+	color: black;
+}
+
+p.book {
+	background-color: #cccccc;
+	font-weight: bold;
+	margin-top: 0.2em;
+	margin-bottom: 0.2em;
+	border-style: solid;
+        border-color: #eeeeee #333333 #333333 #eeeeee;
+        border-width: 1px;
+}
+
+p.heading {
+	border-style: solid;
+	border-color: #aaaaaa;
+	border-width: 0px 0px 1px 0px;
+}
+
+p.content {
+	margin-top: 0.5em;
+	margin-bottom: 0.7em;
+	line-height: 1.3;
+}

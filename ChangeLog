@@ -1,3 +1,10 @@
+2001-10-07  Kazuhiko  <kazuhiko@ring.gr.jp>
+
+	* index.rhtml.ja: Revise for style sheet.
+	* letmesee.css: New file.
+	* logo.png: Ditto.
+	* letmesee.png: Ditto.
+
 2001-10-02  Kazuhiko  <kazuhiko@ring.gr.jp>
 
 	* letmesee: Version 0.1.1.

@@ -4,7 +4,7 @@ require 'eb'
 require 'cgi'
 load 'config.rb'
 
-LetMeSee_VERSION = '0.1.1'
+LetMeSee_VERSION = '0.1.2'
 
 # for HTML output
 class String
@@ -59,3 +59,10 @@ class LetMeSee
     end
   end
 end
+
+class Book
+  attr_reader :id, :path, :dir, :name, :checked
+  def initialize
+  end
+end
+

@@ -1,5 +1,7 @@
 2003-01-24  Kazuhiko  <kazuhiko@fdiary.net>
 
+	* index.rhtml.ja: Display usage on startup.
+
 	* letmesee.rb (LetMeSee::load_conf): 'config.rb' -> 'letmesee.conf'
 
 	* letmesee.css: p.book -> h2, p.heading -> h3

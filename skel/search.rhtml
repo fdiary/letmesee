@@ -43,14 +43,11 @@ if item_map.length != 0 then
         <div class="section">
           <h3><%= ispell_dict %></h3>
             <p class="content">
+              <input type="hidden" name="mode" value="exactsearch">
 <%
                 item_list.each do |item|
-                        url = "#{index}?query=#{CGI::escapeHTML(item)}&mode=search&maxhit=#{maxhit}"
-                        dict.each_index do |i|
-                                url += "&dict=#{i}"
-                        end
 %>
-              <a href="<%= url %>"><%= item %></a>
+              <input type="submit" name="query" value="<%= CGI::escapeHTML(item) %>">
 <%
                 end
 %>

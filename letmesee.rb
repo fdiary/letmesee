@@ -53,9 +53,9 @@ class LetMeSee
 	def initialize( cgi, rhtml )
 		@cgi, @rhtml = cgi, rhtml
 		load_conf
-		@query = NKF.nkf('-e', @cgi.params['query'][0] || '')
+		@query = NKF.nkf('-e', @cgi.params['query'][-1] || '')
 		@dict = @cgi.params['dict']
-		@mode = @cgi.params['mode'][0]
+		@mode = @cgi.params['mode'][-1]
 		@maxhit = @cgi.params['maxhit'][0].to_i
 		@book = @cgi.params['book'][0].to_i
 		@decoration = 0

@@ -1,5 +1,10 @@
 2004-05-04  Kazuhiko  <kazuhiko@fdiary.net>
 
+	* letmesee.rb (LetMeSee::initialize): recognize not first but last
+	value of cgi parameters (query and mode).
+	* skel/search.rhtml: use submit buttons instead of normal links
+	to follow selection of dictionaries.
+
 	* skel/header.rhtml, skel/search.rhtml: escape HTML.
 
 2004-05-02  Yoshinori K. OKUJI  <okuji@enbug.org>

@@ -3,7 +3,6 @@ $KCODE = 'e'
 require 'nkf'
 require 'eb'
 require 'cgi'
-load 'config.rb'
 
 LetMeSee_VERSION = '0.1.2'
 
@@ -28,12 +27,12 @@ class LetMeSee
   end
 
   def initialize
+    load_conf
     @cgi = CGI::new
     @query = NKF.nkf('-e', @cgi['query'][0] || '')
     @dict = @cgi['dict']
     @type = @cgi['type'][0]
     @maxhit = @cgi['maxhit'][0].to_i
-    @dictlist = $dictlist	# described in 'config.rb' file.
     @bookname = []		# eg. '¹­¼­±ñ¡¡Âè»ÍÈÇ'
     @bookpath = []		# eg. '/mnt/cdrom'
     @bookdir = []		# eg. 'koujien'
@@ -58,6 +57,11 @@ class LetMeSee
 	return items
       end
     end
+  end
+protected
+  def load_conf
+    eval( File::readlines( "config.rb" ).join.untaint )
+    @dictlist = $dictlist	# described in 'config.rb' file.
   end
 end
 

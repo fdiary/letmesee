@@ -50,18 +50,18 @@ class LetMeSee
   def initialize
     load_conf
     @cgi = CGI::new
-    @query = NKF.nkf('-e', @cgi['query'][0] || '')
-    @dict = @cgi['dict']
-    @type = @cgi['type'][0]
-    @maxhit = @cgi['maxhit'][0].to_i
-    @book = @cgi['book'][0].to_i
-    @page = @cgi['page'][0].to_i
-    @offset = @cgi['offset'][0].to_i
-    @page2 = @cgi['page2'][0].to_i
-    @offset2 = @cgi['offset2'][0].to_i
-    @code = @cgi['code'][0].to_i
-    @width = @cgi['width'][0].to_i
-    @height = @cgi['height'][0].to_i
+    @query = NKF.nkf('-e', @cgi.params['query'][0] || '')
+    @dict = @cgi.params['dict']
+    @type = @cgi.params['type'][0]
+    @maxhit = @cgi.params['maxhit'][0].to_i
+    @book = @cgi.params['book'][0].to_i
+    @page = @cgi.params['page'][0].to_i
+    @offset = @cgi.params['offset'][0].to_i
+    @page2 = @cgi.params['page2'][0].to_i
+    @offset2 = @cgi.params['offset2'][0].to_i
+    @code = @cgi.params['code'][0].to_i
+    @width = @cgi.params['width'][0].to_i
+    @height = @cgi.params['height'][0].to_i
     @bookname = []		# eg. '¹­¼­±ñ¡¡Âè»ÍÈÇ'
     @bookpath = []		# eg. '/mnt/cdrom'
     @bookdir = []		# eg. 'koujien'

@@ -1,6 +1,4 @@
-AddType application/x-httpd-eruby .rhtml
-Action application/x-httpd-eruby /cgi-bin/eruby.cgi
-DirectoryIndex index.rhtml
+DirectoryIndex index.rb
 Options +ExecCGI
 AddHandler cgi-script .rb
 

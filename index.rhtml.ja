@@ -31,9 +31,9 @@
       <div>
 	浮瑚数恕¨
 	<select name="type">
-	  <option value="exactsearch" <%= if (l.type == "exactsearch"); "selected" else "" end %>>窗链办米</option>
-	  <option value="search" <%= if (l.type == "search" or !l.type); "selected" else "" end %>>涟数办米</option>
-	  <option value="endsearch" <%= if (l.type == "endsearch"); "selected" else "" end %>>稿数办米</option>
+	  <option value="exactsearch" <%= if (l.type == 'exactsearch'); "selected" else "" end %>>窗链办米</option>
+	  <option value="search" <%= if (l.type != 'exactsearch' && l.type != 'endsearch'); "selected" else "" end %>>涟数办米</option>
+	  <option value="endsearch" <%= if (l.type == 'endsearch'); "selected" else "" end %>>稿数办米</option>
 	</select>
 	　辑今髓の呵络ヒット眶¨
 	<select name="maxhit">
@@ -42,7 +42,28 @@
 	  <option value="50">50</option>
 	</select>
       </div>
-      <% if ((l.query != '') and (l.dict.size != 0)) then
+      <% if (l.type == 'menu') then
+	item = l.menu(l.dict[0].to_i)
+	if item then %>
+	  <hr>
+	  <p class="book"><%= l.bookname[l.dict[0].to_i] %></p>
+	  <p class="content"><%= item.html_output %></p>
+	<% end
+      elsif (l.type == 'copyright') then
+	item = l.copyright(l.dict[0].to_i)
+	if item then %>
+	  <hr>
+	  <p class="book"><%= l.bookname[l.dict[0].to_i] %></p>
+	  <p class="content"><%= item.html_output %></p>
+	<% end
+      elsif (l.type == 'reference') then
+	item = l.content(l.book, l.page, l.offset)
+	if item then %>
+	  <hr>
+	  <p class="book"><%= l.bookname[l.book] %></p>
+	  <p class="content"><%= item.html_output %></p>
+	<% end
+      elsif ((l.query != '') and (l.dict.size != 0)) then
 	l.dict.each do |dict|
 	  dict = dict.to_i
 	  items = l.search(dict)
@@ -55,13 +76,6 @@
 	    <% end
 	  end
 	end
-      elsif (l.type == 'reference') then
-	item = l.content(l.book, l.page, l.offset)
-	if item then %>
-	  <hr>
-	  <p class="book"><%= l.bookname[l.book] %></p>
-	  <p class="content"><%= item.html_output %></p>
-	<% end
       end %>
     </form>
     <hr>

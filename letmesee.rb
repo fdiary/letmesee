@@ -76,17 +76,34 @@ class LetMeSee
     b.bind(self.bookpath[book])
     b.hookset = self.hookset(book)
     b.set(self.bookid[book])
-    items = b.send(type, query, maxhit ).uniq
-    return items
+    return b.send(type, query, maxhit ).uniq
   end
 
-  # リファレンス等の表示用
+  # リファレンスの表示等
   def content (book, page, offset)
     b = EB::Book.new
     b.bind(self.bookpath[book])
     b.hookset = self.hookset(book)
     b.set(self.bookid[book])
     return b.content(EB::Position.new(page, offset))
+  end
+
+  # メニュー
+  def menu (book)
+    b = EB::Book.new
+    b.bind(self.bookpath[book])
+    b.hookset = self.hookset(book)
+    b.set(self.bookid[book])
+    return b.menu
+  end
+
+  # 著作権表示
+  def copyright (book)
+    b = EB::Book.new
+    b.bind(self.bookpath[book])
+    b.hookset = self.hookset(book)
+    b.set(self.bookid[book])
+    return b.copyright
   end
 
   # 全角外字の出力

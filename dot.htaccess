@@ -2,6 +2,12 @@ AddType application/x-httpd-eruby .rhtml
 Action application/x-httpd-eruby /cgi-bin/eruby.cgi
 DirectoryIndex index.rhtml
 
+<Files "*">
+    Order deny,allow
+    Deny from all
+    Allow from 127.0.0.1
+</Files>
+
 <Files "config.rb">
-   deny from all
+   Deny from all
 </Files>

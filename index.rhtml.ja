@@ -5,13 +5,15 @@
   cgi = CGI::new
   query = cgi['query'][0]
   dict = cgi['dict']
+  type = cgi['type'][0]
+  maxhit = cgi['maxhit'][0].to_i
 %>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
         "http://www.w3.org/TR/html4/strict.dtd">
 <html lang="ja">
   <head>
     <meta http-equiv="CONTENT-TYPE" content="text/html; charset=EUC-JP">
-    <title>let mee see...</title>
+    <title>let me see...</title>
   </head>
   <body>
     <h1>let me see...</h1>
@@ -29,8 +31,25 @@
 	  end
 	%>
       </ul>
-      <div>検索式：<input name="query" size="20" value="<%= if query then query else '' end %>">
-      <input type="submit" value="検索"></div>
+      <div>
+	検索式：
+	<input name="query" size="20" value="<%= if query then query else '' end %>">
+	<input type="submit" value="検索">
+      </div>
+      <div>
+	検索方法：
+	<select name="type">
+	  <option value="exactsearch">完全一致</option>
+	  <option selected value="search">前方一致</option>
+	  <option value="endsearch">後方一致</option>
+	</select>
+	　辞書毎の最大ヒット数：
+	<select name="maxhit">
+	  <option value="10">10</option>
+	  <option selected value="20">20</option>
+	  <option value="50">50</option>
+	</select>
+      </div>
       <% if ((query != nil) and (query != '') and (dict.size != 0)) then %>
       <% dict.each do |dict| %>
       <%
@@ -39,15 +58,15 @@
 	0.upto(b.subbook_count-1) do |i|
 	  if (b.directory(i) == File::basename(dict)) then
 	    b.set(i)
-	    items = b.exactsearch( query ).uniq
+	    items = b.send(type, query, maxhit ).uniq
 	    if (items.size != 0) then
       %>
 	<hr>
 	<h2><%= b.title(i) %></h2>
 	<p>Hit: <%= items.size %></p>
       <% items.each do |item| %>
-	<h3><%= item[0] %></h3>
-	<p><%= item[1] %></p>
+	<h3><%= CGI.escapeHTML(item[0]) %></h3>
+	<p><%= CGI.escapeHTML(item[1]).gsub(/\n/, '<br>') %></p>
       <% 
 	end
 	end

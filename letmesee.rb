@@ -27,7 +27,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1'
+LetMeSee_VERSION = '1.1.1'
 
 # enhanced CGI class
 class CGI
@@ -61,6 +61,7 @@ class LetMeSee
 		@bookpath = []		# eg. '/mnt/cdrom'
 		@bookdir = []		# eg. 'koujien'
 		@bookid = []		# subbook คฮรอ
+		@decoration = 0
 		@dictlist.each do |dict|
 			b=EB::Book.new
 			begin
@@ -358,6 +359,25 @@ class LetMeSee
 		end
 		h.register(EB::HOOK_END_MPEG) do |eb2,argv|
 			'\</a\>'
+		end
+		if EB.const_defined?(:HOOK_BEGIN_DECORATION)
+			h.register(EB::HOOK_BEGIN_DECORATION) do |eb2,argv|
+				@decoration = argv[1]
+				case @decoration
+				when 1
+					'\<i\>'
+				when 3
+					'\<b\>'
+				end
+			end
+			h.register(EB::HOOK_END_DECORATION) do |eb2,argv|
+				case @decoration
+				when 1
+					'\</i\>'
+				when 3
+					'\</b\>'
+				end
+			end
 		end
 		return h
 	end

@@ -1,6 +1,10 @@
+2003-11-22  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb (LetMeSee::hookset): Support decoration hooks.
+
 2003-11-20  Kazuhiko  <kazuhiko@fdiary.net>
 
-	* letmesee.rb (LetMeSee::initialize): catch exception at binding
+	* letmesee.rb (LetMeSee::initialize): Catch exception at binding
 	dictionaries.
 
 2003-10-29  Takashi NEMOTO  <tnemoto@mvi.biglobe.ne.jp>

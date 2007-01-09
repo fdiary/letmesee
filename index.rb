@@ -18,6 +18,8 @@ begin
 			else
 			l = LetMeSee::new( @cgi, 'help.rhtml' )
 		end
+	elsif @cgi.valid?( 'query' ) then
+		l = LetMeSee::new( @cgi, 'search.rhtml' )
 	else
 		l = LetMeSee::new( @cgi, 'help.rhtml' )
 	end

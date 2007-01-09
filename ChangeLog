@@ -1,3 +1,7 @@
+2007-01-09  Kazuhiko  <kazuhiko@fdiary.net>
+	* index.rb, letmesee.rb: select all dictionaries if params['dict']
+	is empty. do exactsearch if params['mode'] is empty.
+
 2004-07-02  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb (gaiji_w): Use gif instead of xbm.

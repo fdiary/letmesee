@@ -28,7 +28,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20040504'
+LetMeSee_VERSION = '1.1.20070109'
 
 # enhanced CGI class
 class CGI
@@ -55,7 +55,7 @@ class LetMeSee
 		load_conf
 		@query = NKF.nkf('-e', @cgi.params['query'][-1] || '')
 		@dict = @cgi.params['dict']
-		@mode = @cgi.params['mode'][-1]
+		@mode = @cgi.params['mode'][-1] || 'exactsearch'
 		@maxhit = @cgi.params['maxhit'][0].to_i
 		@book = @cgi.params['book'][0].to_i
 		@decoration = 0
@@ -80,6 +80,7 @@ class LetMeSee
 				@dicts.push subbook
 			end
 		end
+		@dict = ("0"...@dicts.size.to_s) if @dict.empty?
 	end
 
 	def html_output( str )

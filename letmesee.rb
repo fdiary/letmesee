@@ -28,7 +28,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070109'
+LetMeSee_VERSION = '1.1.20070110'
 
 # enhanced CGI class
 class CGI
@@ -150,6 +150,53 @@ class LetMeSee
 				io.close_write()
 				io.gets() # Ignore this header line.
 				result = io.read()
+				# iso-8859-1 hack
+				result.gsub!(/[\x80-\xff]/) do |s|
+					case s[0]
+					when 0xc0 .. 0xc5
+						s = "A"
+					when 0xc6
+						s = "AE"
+					when 0xc7
+						s = "C"
+					when 0xc8 .. 0xcb
+						s = "E"
+					when 0xcc .. 0xcf
+						s = "I"
+					when 0xd0
+						s = "D"
+					when 0xd1
+						s = "N"
+					when 0xd2 .. 0xd6, 0xd8
+						s = "O"
+					when 0xd9 .. 0xdc
+						s = "U"
+					when 0xdd
+						s = "Y"
+					when 0xdf
+						s = "ss"
+					when 0xe0 .. 0xe5
+						s = "a"
+					when 0xe6
+						s = "ae"
+					when 0xe7
+						s = "c"
+					when 0xe8 .. 0xeb
+						s = "e"
+					when 0xec .. 0xef
+						s = "i"
+					when 0xf1
+						s = "n"
+					when 0xf2 .. 0xf6, 0xf8
+						s = "o"
+					when 0xf9 .. 0xfc
+						s = "u"
+					when 0xfd, 0xff
+						s = "y"
+					end
+
+					s
+				end
 			end
 			if $? == 0
 				if /\A\+ (.*)/ =~ result

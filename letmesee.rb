@@ -28,7 +28,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070110'
+LetMeSee_VERSION = '1.1.20070115'
 
 # enhanced CGI class
 class CGI
@@ -55,7 +55,7 @@ class LetMeSee
 		load_conf
 		@query = NKF.nkf('-e', @cgi.params['query'][-1] || '')
 		@dict = @cgi.params['dict']
-		@mode = @cgi.params['mode'][-1] || 'exactsearch'
+		@mode = @cgi.params['mode'][0] || 'exactsearch'
 		@maxhit = @cgi.params['maxhit'][0].to_i
 		@book = @cgi.params['book'][0].to_i
 		@decoration = 0

@@ -1,3 +1,6 @@
+2007-01-15  Kazuhiko  <kazuhiko@fdiary.net>
+	* letmesee.rb (initialize): fix a bug in setting a mode.
+
 2007-01-10  Yoshinori K. OKUJI  <okuji@enbug.org>
 	* letmesee.rb (spell_check): convert iso-8859-1 characters of
 	ispell's result to ascii characters.

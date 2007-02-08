@@ -1,3 +1,8 @@
+2007-02-08  Kazuhiko  <kazuhiko@fdiary.net>
+	* letmesee.rb, skel/header.rhtml, skel/help.html,
+	skel/search.html: convert to utf-8.
+	* letmesee.rb (html_output): 
+
 2007-01-15  Kazuhiko  <kazuhiko@fdiary.net>
 	* letmesee.rb (initialize): fix a bug in setting a mode.
 

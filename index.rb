@@ -27,7 +27,7 @@ begin
 	head = {
 		'type' => 'text/html',
 		'Vary' => 'User-Agent',
-		'charset' => 'EUC-JP'
+		'charset' => 'UTF-8'
 	}
 	body = l.eval_rhtml
 	head['Content-Length'] = body.size.to_s

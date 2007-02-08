@@ -2,7 +2,7 @@
         "http://www.w3.org/TR/html4/strict.dtd">
 <html lang="ja">
   <head>
-    <meta http-equiv="content-type" content="text/html; charset=euc-jp">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <%= css_tag %>
     <title>let me see...</title>
   </head>
@@ -11,23 +11,23 @@
     <form method="get" action="<%= index %>">
       <div>
 	<input name="query" size="20" value="<%= CGI::escapeHTML(query) if query %>">
-	<input type="submit" value="¸¡º÷">
-	¸¡º÷ÊýË¡¡§
+	<input type="submit" value="æ¤œç´¢">
+	æ¤œç´¢æ–¹æ³•ï¼š
 	<select name="mode">
-	  <option value="exactsearch" <%= if (mode == 'exactsearch'); "selected" else "" end %>>´°Á´°ìÃ×</option>
-	  <option value="search" <%= if (mode != 'exactsearch' && mode != 'endsearch'); "selected" else "" end %>>Á°Êý°ìÃ×</option>
-	  <option value="endsearch" <%= if (mode == 'endsearch'); "selected" else "" end %>>¸åÊý°ìÃ×</option>
-	  <option value="menu">¥á¥Ë¥å¡¼</option>
-	  <option value="copyright">Ãøºî¸¢É½¼¨</option>
+	  <option value="exactsearch" <%= if (mode == 'exactsearch'); "selected" else "" end %>>å®Œå…¨ä¸€è‡´</option>
+	  <option value="search" <%= if (mode != 'exactsearch' && mode != 'endsearch'); "selected" else "" end %>>å‰æ–¹ä¸€è‡´</option>
+	  <option value="endsearch" <%= if (mode == 'endsearch'); "selected" else "" end %>>å¾Œæ–¹ä¸€è‡´</option>
+	  <option value="menu">ãƒ¡ãƒ‹ãƒ¥ãƒ¼</option>
+	  <option value="copyright">è‘—ä½œæ¨©è¡¨ç¤º</option>
 	</select>
-	¡¡¼­½ñËè¤ÎºÇÂç¥Ò¥Ã¥È¿ô¡§
+	ã€€è¾žæ›¸æ¯Žã®æœ€å¤§ãƒ’ãƒƒãƒˆæ•°ï¼š
 	<select name="maxhit">
 	  <option selected value="10">10</option>
 	  <option value="20">20</option>
 	  <option value="50">50</option>
 	</select>
       </div>
-      <p>¼­½ñ°ìÍ÷</p>
+      <p>è¾žæ›¸ä¸€è¦§</p>
       <table cellpadding="0" width="100%">
 <%
 0.step(dicts.length - 1, num_columns) do |i|
@@ -40,7 +40,7 @@
 <%
                 if i + j < dicts.length
 %>
-	    <input type="checkbox" name="dict" value="<%= i + j %>"<%= if (dict.include?((i + j).to_s) or dict.length == 0); " checked" else "" end %>><%= dicts[i + j].title %>
+	    <input type="checkbox" name="dict" value="<%= i + j %>"<%= if (dict.include?((i + j).to_s) or dict.length == 0); " checked" else "" end %>><%= conv(dicts[i + j].title) %>
 <%
                 end
 %>

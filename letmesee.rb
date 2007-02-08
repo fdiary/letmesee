@@ -11,9 +11,10 @@
 # GNU General Public License for more details.
 #
 
-$KCODE = 'e'
+$KCODE = 'u'
 
 require 'nkf'
+require 'iconv'
 require 'eb'
 require 'cgi'
 require 'stem'
@@ -28,7 +29,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070115'
+LetMeSee_VERSION = '1.1.20070208'
 
 # enhanced CGI class
 class CGI
@@ -53,7 +54,7 @@ class LetMeSee
 	def initialize( cgi, rhtml )
 		@cgi, @rhtml = cgi, rhtml
 		load_conf
-		@query = NKF.nkf('-e', @cgi.params['query'][-1] || '')
+		@query = (@cgi.params['query'][-1] || '')
 		@dict = @cgi.params['dict']
 		@mode = @cgi.params['mode'][0] || 'exactsearch'
 		@maxhit = @cgi.params['maxhit'][0].to_i
@@ -84,10 +85,9 @@ class LetMeSee
 	end
 
 	def html_output( str )
-		r = CGI.escapeHTML( str )
-		r = r.gsub(/\\&lt;/, '<').gsub(/\\&gt;/, '>').gsub(/\\&quot;/, '"')
+		r = str.gsub(/\\</, '<').gsub(/\\>/, '>').gsub(/\\"/, '"')
 		r = r.gsub(/<reference>(.+?)<\/reference (.+?)>/) { "<a href=\"#{@index}?mode=reference&amp;#{$2}\">#{$1}</a>" }
-		r = r.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/) {"<img src=\"#{@index}?mode=mono_graphic&amp;#{$3}&amp;#{$1}\" alt=\"[²èÁü]\">#{$2}" }
+		r = r.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/) {"<img src=\"#{@index}?mode=mono_graphic&amp;#{$3}&amp;#{$1}\" alt=\"[ç”»åƒ]\">#{$2}" }
 		return r
 	end
 
@@ -141,62 +141,15 @@ class LetMeSee
 		CSS
 	end
 
-	# ¥¹¥Ú¥ë¡¦¥Á¥§¥Ã¥¯
+	# ã‚¹ãƒšãƒ«ãƒ»ãƒã‚§ãƒƒã‚¯
 	def spell_check (word, dict)
 		begin
 			result = nil
 			IO.popen("#{@ispell_command} -a -m -C -d #{dict}", 'r+') do |io|
-				io.write("#{word}\n")
+				io.write("#{Iconv.conv('iso-8859-1', 'utf-8', word)}\n")
 				io.close_write()
 				io.gets() # Ignore this header line.
-				result = io.read()
-				# iso-8859-1 hack
-				result.gsub!(/[\x80-\xff]/) do |s|
-					case s[0]
-					when 0xc0 .. 0xc5
-						s = "A"
-					when 0xc6
-						s = "AE"
-					when 0xc7
-						s = "C"
-					when 0xc8 .. 0xcb
-						s = "E"
-					when 0xcc .. 0xcf
-						s = "I"
-					when 0xd0
-						s = "D"
-					when 0xd1
-						s = "N"
-					when 0xd2 .. 0xd6, 0xd8
-						s = "O"
-					when 0xd9 .. 0xdc
-						s = "U"
-					when 0xdd
-						s = "Y"
-					when 0xdf
-						s = "ss"
-					when 0xe0 .. 0xe5
-						s = "a"
-					when 0xe6
-						s = "ae"
-					when 0xe7
-						s = "c"
-					when 0xe8 .. 0xeb
-						s = "e"
-					when 0xec .. 0xef
-						s = "i"
-					when 0xf1
-						s = "n"
-					when 0xf2 .. 0xf6, 0xf8
-						s = "o"
-					when 0xf9 .. 0xfc
-						s = "u"
-					when 0xfd, 0xff
-						s = "y"
-					end
-
-					s
-				end
+				result = Iconv.conv('utf-8', 'iso-8859-1', io.read)
 			end
 			if $? == 0
 				if /\A\+ (.*)/ =~ result
@@ -211,18 +164,69 @@ class LetMeSee
 		end
 	end
 
-	# ¸¡º÷ (´°Á´°ìÃ×/Á°Êı°ìÃ×/¸åÊı°ìÃ×)
+        def convert_to_ascii(str)
+		ret = str.gsub(/[Ã€-Ã–Ã˜-ÃÃŸ-Ã¶Ã¸-Ã½Ã¿]/) do |s|
+			case s
+			when /[Ã€-Ã…]/
+				s = "A"
+			when "Ã†"
+				s = "AE"
+			when "Ã‡"
+				s = "C"
+			when /[Ãˆ-Ã‹]/
+				s = "E"
+			when /[ÃŒ-Ã]/
+				s = "I"
+			when "Ã"
+				s = "D"
+			when "Ã‘"
+				s = "N"
+			when /[Ã’-Ã–Ã˜]/
+				s = "O"
+			when /[Ã™-Ãœ]/
+				s = "U"
+			when "Ã"
+				s = "Y"
+			when "ÃŸ"
+				s = "ss"
+			when /[Ã -Ã¥]/
+				s = "a"
+			when "Ã¦"
+				s = "ae"
+			when "Ã§"
+				s = "c"
+			when /[Ã¨-Ã«]/
+				s = "e"
+			when /[Ã¬-Ã¯]/
+				s = "i"
+			when "Ã°"
+				s = "d"
+			when "Ã±"
+				s = "n"
+			when /[Ã²-Ã¶Ã¸]/
+				s = "o"
+			when /[Ã¹-Ã¼]/
+				s = "u"
+			when "Ã½"
+				s = "y"
+			end
+			s
+		end
+		return ret
+        end
+
+	# æ¤œç´¢ (å®Œå…¨ä¸€è‡´/å‰æ–¹ä¸€è‡´/å¾Œæ–¹ä¸€è‡´)
 	def search ( book )
 		b = @dicts[book]
 		b.hookset = hookset(book)
-		Stem::stem( query ).split(/\|/).each do |i|
+		Stem::stem( NKF.nkf('-e', convert_to_ascii(@query)) ).split(/\|/).each do |i|
 			result = b.send(mode, i, maxhit ).uniq
 			return result if result.length > 0
 		end
 		return nil
 	end
 
-	# ¥ê¥Õ¥¡¥ì¥ó¥¹¤ÎÉ½¼¨Åù
+	# ãƒªãƒ•ã‚¡ãƒ¬ãƒ³ã‚¹ã®è¡¨ç¤ºç­‰
 	def content (book)
 		b = @dicts[book]
 		b.hookset = hookset(book)
@@ -231,21 +235,21 @@ class LetMeSee
 		return b.content(EB::Position.new(page, offset))
 	end
 
-	# ¥á¥Ë¥å¡¼
+	# ãƒ¡ãƒ‹ãƒ¥ãƒ¼
 	def menu (book)
 		b = @dicts[book]
 		b.hookset = hookset(book)
 		return b.menu if b.menu_available?
 	end
 
-	# Ãøºî¸¢É½¼¨
+	# è‘—ä½œæ¨©è¡¨ç¤º
 	def copyright (book)
 		b = @dicts[book]
 		b.hookset = hookset(book)
 		return b.copyright if b.copyright_available?
 	end
 
-	# Á´³Ñ³°»ú¤Î½ĞÎÏ
+	# å…¨è§’å¤–å­—ã®å‡ºåŠ›
 	def gaiji_w
 		code = @cgi.params['code'][0].to_i
 		b = @dicts[@book]
@@ -254,7 +258,7 @@ class LetMeSee
 		print b.get_widefont(code).to_gif
 	end
 
-	# È¾³Ñ³°»ú¤Î½ĞÎÏ
+	# åŠè§’å¤–å­—ã®å‡ºåŠ›
 	def gaiji_n
 		code = @cgi.params['code'][0].to_i
 		b = @dicts[@book]
@@ -263,7 +267,7 @@ class LetMeSee
 		print b.get_narrowfont(code).to_gif
 	end
 
-	# ²èÁü¤Î½ĞÎÏ
+	# ç”»åƒã®å‡ºåŠ›
 	def mono_graphic
 		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
@@ -297,7 +301,7 @@ class LetMeSee
 		end
 	end
 
-	# ²»À¼¤Î½ĞÎÏ
+	# éŸ³å£°ã®å‡ºåŠ›
 	def wave
 		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
@@ -312,7 +316,7 @@ class LetMeSee
 		end
 	end
 
-	# Æ°²è¤Î½ĞÎÏ
+	# å‹•ç”»ã®å‡ºåŠ›
 	def mpeg
 		b = @dicts[@book]
 		page = @cgi.params['page'][0].to_i
@@ -325,7 +329,7 @@ class LetMeSee
 		end
 	end
 
-	# ³Æ¼ï¥Õ¥Ã¥¯¤ÎÀßÄê
+	# å„ç¨®ãƒ•ãƒƒã‚¯ã®è¨­å®š
 	def hookset (book)
 		h = EB::Hookset.new
 		h.register(EB::HOOK_NEWLINE) do |eb2,argv|
@@ -383,16 +387,16 @@ class LetMeSee
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_BMP) do |eb2,argv|
 			if @force_inline
-				'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
+				'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[ç”»åƒ]\"\>',book, argv[2], argv[3])
 			else
-				'\<a href=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\"\>[²èÁü] ',book, argv[2], argv[3])
+				'\<a href=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\"\>[ç”»åƒ] ',book, argv[2], argv[3])
 			end
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_JPEG) do |eb2,argv|
 			if @force_inline
-				'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
+				'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[ç”»åƒ]\"\>',book, argv[2], argv[3])
 			else
-				'\<a href=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\"\>[²èÁü] ',book, argv[2], argv[3])
+				'\<a href=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\"\>[ç”»åƒ] ',book, argv[2], argv[3])
 			end
 		end
 		h.register(EB::HOOK_END_COLOR_GRAPHIC) do |eb2,argv|
@@ -401,19 +405,19 @@ class LetMeSee
 			end
 		end
 		h.register(EB::HOOK_BEGIN_IN_COLOR_BMP) do |eb2,argv|
-			'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
+			'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[ç”»åƒ]\"\>',book, argv[2], argv[3])
 		end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_BMP)
 		h.register(EB::HOOK_BEGIN_IN_COLOR_JPEG) do |eb2,argv|
-			'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[²èÁü]\"\>',book, argv[2], argv[3])
+			'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[ç”»åƒ]\"\>',book, argv[2], argv[3])
 		end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_JPEG)
 		h.register(EB::HOOK_BEGIN_WAVE) do |eb2,argv|
-			'\<a href=\"' + @index + format('?mode=wave;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[²»À¼] ',book, argv[2], argv[3], argv[4], argv[5])
+			'\<a href=\"' + @index + format('?mode=wave;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[éŸ³å£°] ',book, argv[2], argv[3], argv[4], argv[5])
 		end
 		h.register(EB::HOOK_END_WAVE) do |eb2,argv|
 			'\</a\>'
 		end
 		h.register(EB::HOOK_BEGIN_MPEG) do |eb2,argv|
-			'\<a href=\"' + @index + format('?mode=mpeg;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[Æ°²è] ',book, argv[2], argv[3], argv[4], argv[5])
+			'\<a href=\"' + @index + format('?mode=mpeg;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[å‹•ç”»] ',book, argv[2], argv[3], argv[4], argv[5])
 		end
 		h.register(EB::HOOK_END_MPEG) do |eb2,argv|
 			'\</a\>'
@@ -439,4 +443,8 @@ class LetMeSee
 		end
 		return h
 	end
+
+	def conv(str)
+		NKF::nkf('-Ew -m0', str)
+        end
 end

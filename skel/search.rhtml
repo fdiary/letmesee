@@ -6,14 +6,14 @@ dict.each do |book|
 %>
     <hr class="sep">
     <div class="day">
-      <h2><span class="date"><%= dicts[book].title %> Hit:<%= item.length %></span></h2>
+      <h2><span class="date"><%= conv(dicts[book].title) %> Hit:<%= item.length %></span></h2>
       <div class="body">
 <%
 		item.each do |item|
 %>
 	<div class="section">
-	  <h3><%= section_anchor %><%= html_output( item[0] ) %></h3>
-	  <p class="content"><%= html_output( item[1] ) %></p>
+	  <h3><%= section_anchor %><%= conv(html_output( item[0] )) %></h3>
+	  <p class="content"><%= conv(html_output( item[1] )) %></p>
 	</div>
 <% end %>
       </div>
@@ -35,7 +35,7 @@ if item_map.length != 0 then
 %>
     <hr class="sep">
     <div class="day">
-      <h2><span class="date">е╣е┌еыбже┴езе├елб╝</span></h2>
+      <h2><span class="date">уВ╣уГЪуГлуГ╗уГБуВзуГГуВлуГ╝</span></h2>
       <div class="body">
 <%
         item_map.each do |ispell_dict,item_list|

@@ -1,23 +1,23 @@
-���ŻҼ��񸡺������֥��ץꥱ������� let me see...
+◆電子辞書検索ウェブアプリケーション let me see...
 <http://openlab.jp/edict/letmesee/>
 
-  �����Ҥ� <kazuhiko@fdiary.net>
+  かずひこ <kazuhiko@fdiary.net>
 
-����ħ
+◇特徴
 
-���󥹥ȡ��뤬��ñ�ǡ��Ȥ��䤹�����󥿥ե��������ŻҼ��񸡺� CGI �Ǥ���
+インストールが簡単で、使いやすいインタフェイスの電子辞書検索 CGI です。
 
-��ɬ�פʤ��
+◇必要なもの
 
 EB Library <http://www.sra.co.jp/people/m-kasahr/eb/>
-  �С������ 3.3 �ʹ�
+  バージョン 3.3 以降
 
 RubyEB <http://rubyeb.sourceforge.net/>
-  �С������ 2.2 �ʹ�
+  バージョン 2.2 以降
 
-�ŻҼ���
-  EB Library ���б����Ƥ�����
+電子辞書
+  EB Library の対応しているもの
 
-�����󥹥ȡ���
+◇インストール
 
-INSTALL �ե����������������
+INSTALL ファイルをご覧下さい。

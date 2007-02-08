@@ -1,27 +1,27 @@
 * Changes in 1.2
 
-** appendix ���б�
+** appendix に対応
 
 * Changes in 1.1
 
-** eruby ��Ȥ鷺��erb ��Ȥ��褦���ѹ���
+** eruby を使わず、erb を使うように変更。
 
 * Changes in 1.0.1
 
-** �إå��ȥեå��Υ������ޥ���
-�ܤ����� letmesee.conf.sample ��������������
+** ヘッダとフッタのカスタマイズ
+詳しくは letmesee.conf.sample をご覧ください。
 
-** ruby-1.8 ���б�
+** ruby-1.8 に対応
 
 * Changes in 1.0
 
-** ��󥯡�������������������ư����б�
+** リンク、外字、画像、音声、動画に対応
 
-** ��˥塼���������ɽ�����б�
+** メニュー検索、著作権表示に対応
 
-** ����ե������̾������ӽ񼰤��ѹ�
-�ե�����̾�� config.rb ���� letmesee.conf ���ѹ��ˤʤ�ޤ�����
-letmesee.conf.sample �򻲾Ȥ��Ƥ������� (���� $dictlist �ȤʤäƤ������
-�� @dictlist �ˤʤäƤ��ޤ�)��
+** 設定ファイルの名前および書式の変更
+ファイル名が config.rb から letmesee.conf に変更になりました。
+letmesee.conf.sample を参照してください (従来 $dictlist となっていたもの
+が @dictlist になっています)。
 
-** tDiary <http://www.tdiary.org/> �Υơ��ޤ��б�
+** tDiary <http://www.tdiary.org/> のテーマに対応

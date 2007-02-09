@@ -1,6 +1,6 @@
 /*
 Title: let me see... デフォルト
-Revision: $Revision: 1.1 $
+Revision: $Revision: 1.2 $
 Author: かずひこ
 Access: kazuhiko@fdiary.net
 License: GPL
@@ -70,3 +70,7 @@ img {
   margin-bottom: -2px;
 }
 */
+
+span.sanchor {
+  display: none;
+}

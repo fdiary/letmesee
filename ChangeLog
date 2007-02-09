@@ -1,3 +1,8 @@
+2007-02-09  Kazuhiko  <kazuhiko@fdiary.net>
+	* letmesee.rb: set maxhit to 10 if not specified.
+	* skel/menu.rhtml, skel/reference.rhtml: convert to utf-8.
+	* theme/default/default.css: do not display sanchor.
+
 2007-02-08  Kazuhiko  <kazuhiko@fdiary.net>
 	* letmesee.rb, skel/header.rhtml, skel/help.html,
 	skel/search.html: convert to utf-8.

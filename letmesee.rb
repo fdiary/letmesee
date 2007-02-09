@@ -29,7 +29,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070208'
+LetMeSee_VERSION = '1.1.20070209'
 
 # enhanced CGI class
 class CGI
@@ -57,7 +57,7 @@ class LetMeSee
 		@query = (@cgi.params['query'][-1] || '')
 		@dict = @cgi.params['dict']
 		@mode = @cgi.params['mode'][0] || 'exactsearch'
-		@maxhit = @cgi.params['maxhit'][0].to_i
+		@maxhit = (@cgi.params['maxhit'][0] || 10).to_i
 		@book = @cgi.params['book'][0].to_i
 		@decoration = 0
 		@dicts = []

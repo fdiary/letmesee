@@ -9,7 +9,7 @@ begin
 			l = LetMeSee::new( @cgi, 'menu.rhtml' )
 			when 'reference'
 			l = LetMeSee::new( @cgi, 'reference.rhtml' )
-			when 'search', 'exactsearch', 'endsearch'
+			when 'search', 'exactsearch', 'endsearch', 'keywordsearch'
 			l = LetMeSee::new( @cgi, 'search.rhtml' )
 			when 'gaiji_w', 'gaiji_n', 'mono_graphic', 'bmp', 'jpeg', 'wave', 'mpeg'
 			l = LetMeSee::new( @cgi, nil )

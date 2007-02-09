@@ -215,12 +215,16 @@ class LetMeSee
 		return ret
         end
 
-	# 検索 (完全一致/前方一致/後方一致)
+	# 検索 (完全一致/前方一致/後方一致/条件検索)
 	def search ( book )
 		b = @dicts[book]
 		b.hookset = hookset(book)
 		Stem::stem( NKF.nkf('-e', convert_to_ascii(@query)) ).split(/\|/).each do |i|
-			result = b.send(mode, i, maxhit ).uniq
+			if mode == 'keywordsearch'
+				result = b.send(mode, i.split(/(\241\241|\s)/e), maxhit ).uniq
+			else
+				result = b.send(mode, i, maxhit ).uniq
+			end
 			return result if result.length > 0
 		end
 		return nil

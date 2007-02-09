@@ -1,4 +1,6 @@
 2007-02-09  Kazuhiko  <kazuhiko@fdiary.net>
+	* index.rb, letmesee.rb, skel/header.rhtml: support keyword search.
+
 	* letmesee.rb: set maxhit to 10 if not specified.
 	* skel/menu.rhtml, skel/reference.rhtml: convert to utf-8.
 	* theme/default/default.css: do not display sanchor.

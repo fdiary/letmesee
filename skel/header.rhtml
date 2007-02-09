@@ -17,6 +17,7 @@
 	  <option value="exactsearch" <%= if (mode == 'exactsearch'); "selected" else "" end %>>完全一致</option>
 	  <option value="search" <%= if (mode != 'exactsearch' && mode != 'endsearch'); "selected" else "" end %>>前方一致</option>
 	  <option value="endsearch" <%= if (mode == 'endsearch'); "selected" else "" end %>>後方一致</option>
+	  <option value="keywordsearch" <%= if (mode == 'keywordsearch'); "selected" else "" end %>>条件検索</option>
 	  <option value="menu">メニュー</option>
 	  <option value="copyright">著作権表示</option>
 	</select>

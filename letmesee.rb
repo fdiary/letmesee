@@ -52,7 +52,7 @@ class LetMeSee
 	PATH = File::dirname( __FILE__ )
 
 	IMG_STR = NKF::nkf('-We', '[画像]')
-	SOUND_STR = NKF::nkf('-We', '[音声]')
+	AUDIO_STR = NKF::nkf('-We', '[音声]')
 	VIDEO_STR = NKF::nkf('-We', '[動画]')
 
 	def initialize( cgi, rhtml )
@@ -402,9 +402,9 @@ class LetMeSee
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_JPEG) do |eb2,argv|
 			if @force_inline
-				'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+				%Q!\<img src=\"#{@index}?mode=jpeg;book=#{book};page=#{argv[2]};offset=#{argv[3]}\" alt=\"#{IMG_STR}\"\>!
 			else
-				'\<a href=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\"\>[画像] ',book, argv[2], argv[3])
+				%Q!\<a href=\"#{@index}?mode=jpeg;book=#{book};page=#{argv[2]};offset=#{argv[3]}\">#{IMG_STR} !
 			end
 		end
 		h.register(EB::HOOK_END_COLOR_GRAPHIC) do |eb2,argv|
@@ -413,19 +413,19 @@ class LetMeSee
 			end
 		end
 		h.register(EB::HOOK_BEGIN_IN_COLOR_BMP) do |eb2,argv|
-			'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+			%Q!\<img src=\"#{@index}?mode=bmp;book=#{book};page=#{argv[2]};offset=#{argv[3]}\" alt=\"#{IMG_STR}\"\>!
 		end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_BMP)
 		h.register(EB::HOOK_BEGIN_IN_COLOR_JPEG) do |eb2,argv|
-			'\<img src=\"' + @index + format('?mode=jpeg;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+			%Q!\<img src=\"#{@index}?mode=jpeg;book=#{book};page=#{argv[2]};offset=#{argv[3]}\" alt=\"#{IMG_STR}\"\>!
 		end if EB.const_defined?(:HOOK_BEGIN_IN_COLOR_JPEG)
 		h.register(EB::HOOK_BEGIN_WAVE) do |eb2,argv|
-			'\<a href=\"' + @index + format('?mode=wave;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[音声] ',book, argv[2], argv[3], argv[4], argv[5])
+			%Q!\<a href=\"#{@index}?mode=wave;book=#{book};page=#{argv[2]};offset=#{argv[3]};page2=#{argv[4]};offset2=#{argv[5]}\">#{AUDIO_STR} !
 		end
 		h.register(EB::HOOK_END_WAVE) do |eb2,argv|
 			'\</a\>'
 		end
 		h.register(EB::HOOK_BEGIN_MPEG) do |eb2,argv|
-			'\<a href=\"' + @index + format('?mode=mpeg;book=%d;page=%d;offset=%d;page2=%d;offset2=%d\"\>[動画] ',book, argv[2], argv[3], argv[4], argv[5])
+			%Q!\<a href=\"#{@index}?mode=mpeg;book=#{book};page=#{argv[2]};offset=#{argv[3]};page2=#{argv[4]};offset2=#{argv[5]}\">#{VIDEO_STR} !
 		end
 		h.register(EB::HOOK_END_MPEG) do |eb2,argv|
 			'\</a\>'

@@ -1,3 +1,7 @@
+2007-02-10  Kazuhiko  <kazuhiko@fdiary.net>
+	* letmesee.rb: fix mojibake.
+	* theme/default/default.css: add 'sup'.
+
 2007-02-09  Kazuhiko  <kazuhiko@fdiary.net>
 	* index.rb, letmesee.rb, skel/header.rhtml: support keyword search.
 

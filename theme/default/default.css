@@ -1,6 +1,6 @@
 /*
 Title: let me see... デフォルト
-Revision: $Revision: 1.2 $
+Revision: $Revision: 1.3 $
 Author: かずひこ
 Access: kazuhiko@fdiary.net
 License: GPL
@@ -73,4 +73,9 @@ img {
 
 span.sanchor {
   display: none;
+}
+
+sup {
+  font-size: 40%;
+  vertical-align: top;
 }

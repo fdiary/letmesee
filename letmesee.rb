@@ -29,7 +29,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070209'
+LetMeSee_VERSION = '1.1.20070210'
 
 # enhanced CGI class
 class CGI
@@ -50,6 +50,10 @@ class LetMeSee
 	attr_reader :num_columns, :ispell_command, :ispell_dict_list
 
 	PATH = File::dirname( __FILE__ )
+
+	IMG_STR = NKF::nkf('-We', '[画像]')
+	SOUND_STR = NKF::nkf('-We', '[音声]')
+	VIDEO_STR = NKF::nkf('-We', '[動画]')
 
 	def initialize( cgi, rhtml )
 		@cgi, @rhtml = cgi, rhtml
@@ -391,9 +395,9 @@ class LetMeSee
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_BMP) do |eb2,argv|
 			if @force_inline
-				'\<img src=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\" alt=\"[画像]\"\>',book, argv[2], argv[3])
+				%Q!\<img src=\"#{@index}?mode=bmp;book=#{book};page=#{argv[2]};offset=#{argv[3]}\" alt=\"#{IMG_STR}\"\>!
 			else
-				'\<a href=\"' + @index + format('?mode=bmp;book=%d;page=%d;offset=%d\"\>[画像] ',book, argv[2], argv[3])
+				%Q!\<a href=\"#{@index}?mode=bmp;book=#{book};page=#{argv[2]};offset=#{argv[3]}\">#{IMG_STR} !
 			end
 		end
 		h.register(EB::HOOK_BEGIN_COLOR_JPEG) do |eb2,argv|

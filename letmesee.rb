@@ -29,7 +29,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070210'
+LetMeSee_VERSION = '1.1.20070216'
 
 # enhanced CGI class
 class CGI
@@ -59,6 +59,12 @@ class LetMeSee
 		@cgi, @rhtml = cgi, rhtml
 		load_conf
 		@query = (@cgi.params['query'][-1] || '')
+		@ie = @cgi.params['ie'][0] || "UTF8"
+		begin
+			@query = Iconv.conv("utf-8", @ie, @query)
+                rescue
+			@query = NKF::nkf("-w -m0", @query)
+		end
 		@dict = @cgi.params['dict']
 		@mode = @cgi.params['mode'][0] || 'exactsearch'
 		@maxhit = (@cgi.params['maxhit'][0] || 10).to_i
@@ -231,6 +237,8 @@ class LetMeSee
 			end
 			return result if result.length > 0
 		end
+		return nil
+        rescue RuntimeError
 		return nil
 	end
 

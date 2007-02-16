@@ -10,7 +10,7 @@
     <%= header %>
     <form method="get" action="<%= index %>">
       <div>
-	<input name="query" size="20" value="<%= CGI::escapeHTML(query) if query %>">
+	<input name="query" size="20" value="<%= CGI::escapeHTML(query || "") %>">
 	<input type="submit" value="検索">
 	検索方法：
 	<select name="mode">

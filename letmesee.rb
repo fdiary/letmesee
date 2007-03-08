@@ -1,4 +1,4 @@
-# Copyright (C) 2002,2003  Kazuhiko <kazuhiko@fdiary.net>
+# Copyright (C) 2002-2007  Kazuhiko <kazuhiko@fdiary.net>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -29,7 +29,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070216'
+LetMeSee_VERSION = '1.1.20070308'
 
 # enhanced CGI class
 class CGI
@@ -91,7 +91,7 @@ class LetMeSee
 				@dicts.push subbook
 			end
 		end
-		@dict = ("0"...@dicts.size.to_s) if @dict.empty?
+		@dict = ("0"...@dicts.size.to_s).to_a if @dict.empty?
 	end
 
 	def html_output( str )

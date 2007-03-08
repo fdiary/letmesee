@@ -1,3 +1,7 @@
+2007-03-08  Kazuhiko  <kazuhiko@fdiary.net>
+
+	* letmesee.rb: fix a bug in case of empty 'dict=' queries.
+
 2007-02-16  Kazuhiko  <kazuhiko@fdiary.net>
 
 	* letmesee.rb: support input encoding (ie) query.

@@ -29,7 +29,7 @@ rescue LoadError
 	end
 end
 
-LetMeSee_VERSION = '1.1.20070308'
+LetMeSee_VERSION = '1.1.20080316'
 
 # enhanced CGI class
 class CGI
@@ -96,8 +96,8 @@ class LetMeSee
 
 	def html_output( str )
 		r = str.gsub(/\\</, '<').gsub(/\\>/, '>').gsub(/\\"/, '"')
-		r = r.gsub(/<reference>(.+?)<\/reference (.+?)>/) { "<a href=\"#{@index}?mode=reference&amp;#{$2}\">#{$1}</a>" }
-		r = r.gsub(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/) {"<img src=\"#{@index}?mode=mono_graphic&amp;#{$3}&amp;#{$1}\" alt=\"[画像]\">#{$2}" }
+		r.gsub!(/<reference>(.+?)<\/reference (.+?)>/) { "<a href=\"#{@index}?mode=reference&amp;#{$2}\">#{$1}</a>" }
+		r.gsub!(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/) {"<img src=\"#{@index}?mode=mono_graphic&amp;#{$3}&amp;#{$1}\" alt=\"[画像]\">#{$2}" }
 		return r
 	end
 

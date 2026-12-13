@@ -9,6 +9,9 @@
 
 ◇必要なもの
 
+Ruby
+  バージョン 3.3 以降 (UTF-8 で動作します)
+
 EB Library <http://www.sra.co.jp/people/m-kasahr/eb/>
   バージョン 3.3 以降
 

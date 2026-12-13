@@ -1,7 +1,10 @@
 #!/usr/bin/env ruby
+# encoding: utf-8
+require_relative 'letmesee'
+
 begin
-	require 'letmesee.rb'
 	@cgi = CGI.new
+	$stdout.binmode
 
 	if @cgi.valid?( 'mode' ) then
 		case @cgi.params['mode'][0]
@@ -30,16 +33,16 @@ begin
 		'charset' => 'UTF-8'
 	}
 	body = l.eval_rhtml
-	head['Content-Length'] = body.size.to_s
+	head['Content-Length'] = body.bytesize.to_s
 	head['Pragma'] = 'no-cache'
 	head['Cache-Control'] = 'no-cache'
 	print @cgi.header( head )
 	print body
 rescue SystemExit
 	# normal exit for binary data
-rescue Exception
-	print "Content-Type: text/plain\n\n"
-	puts "#$! (#{$!.class})"
+rescue Exception => e
+	print "Content-Type: text/plain; charset=UTF-8\n\n"
+	puts "#{e} (#{e.class})"
 	puts ""
-	puts $@.join( "\n" )
+	puts e.backtrace.join( "\n" )
 end

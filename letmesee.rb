@@ -11,33 +11,22 @@
 # GNU General Public License for more details.
 #
 
-$KCODE = 'u'
-
-require 'nkf'
-require 'iconv'
 require 'eb'
 require 'cgi'
-require 'stem'
-begin
-	require 'erb_fast'
-rescue LoadError
-	begin
-		require 'erb'
-	rescue LoadError
-		require 'erb/erbl'
-		ERB = ERbLight
-	end
-end
+require_relative 'stem'
+require 'erb'
 
 LetMeSee_VERSION = '1.1.20080316'
 
 # enhanced CGI class
 class CGI
 	def valid?( param, idx = 0 )
-		begin
-			self.params[param] and self.params[param][idx] and self.params[param][idx].length > 0
-		rescue NameError # for Tempfile class of ruby 1.6
-			self.params[param][idx].stat.size > 0
+		value = self.params[param] && self.params[param][idx]
+		return false unless value
+		if value.respond_to?(:length)
+			value.length > 0
+		else # uploaded file
+			value.stat.size > 0
 		end
 	end
 end
@@ -49,26 +38,65 @@ class LetMeSee
 	attr_reader :header, :footer, :index, :dicts
 	attr_reader :num_columns, :ispell_command, :ispell_dict_list
 
-	PATH = File::dirname( __FILE__ )
+	PATH = File::dirname( File::expand_path( __FILE__ ) )
 
-	IMG_STR = NKF::nkf('-We', '[画像]')
-	AUDIO_STR = NKF::nkf('-We', '[音声]')
-	VIDEO_STR = NKF::nkf('-We', '[動画]')
+	# Labels used in hook-generated markup.  RubyEB converts hook output
+	# back to the dictionary's own encoding (EUC-JP for JIS X 0208
+	# dictionaries), so these are encoded the same way.
+	IMG_STR = '[画像]'.encode( Encoding::EUC_JP )
+	AUDIO_STR = '[音声]'.encode( Encoding::EUC_JP )
+	VIDEO_STR = '[動画]'.encode( Encoding::EUC_JP )
+
+	# Full-width space or whitespace, for keyword search.  The search words
+	# are converted to EUC-JP before being split, as in the original code.
+	KEYWORD_SEPARATOR = Regexp.new(
+		"(\xA1\xA1|\\s)".force_encoding( Encoding::EUC_JP ) )
+
+	# EB library text can arrive tagged with the dictionary encoding (or as
+	# binary for books without a known character code).  Convert it to UTF-8
+	# before it is mixed with the UTF-8 templates.
+	def to_utf8( str )
+		return str unless str.is_a?( String )
+		s = str.dup
+		case s.encoding
+		when Encoding::UTF_8
+			s
+		when Encoding::ASCII_8BIT
+			s.force_encoding( Encoding::EUC_JP ).encode(
+				Encoding::UTF_8, invalid: :replace, undef: :replace )
+		else
+			s.encode( Encoding::UTF_8, invalid: :replace, undef: :replace )
+		end
+	end
+
+	# Read a text file as UTF-8.  Files left over from an older EUC-JP
+	# installation are converted when they are not valid UTF-8.
+	def read_text( path )
+		s = File.binread( path )
+		s.force_encoding( Encoding::UTF_8 )
+		unless s.valid_encoding?
+			s.force_encoding( Encoding::EUC_JP ).encode(
+				Encoding::UTF_8, invalid: :replace, undef: :replace )
+		end
+		s
+	end
 
 	def initialize( cgi, rhtml )
 		@cgi, @rhtml = cgi, rhtml
 		load_conf
-		@query = (@cgi.params['query'][-1] || '')
-		@ie = @cgi.params['ie'][0] || "UTF8"
+		@query = ((@cgi.params['query'] || [])[-1] || '')
+		@ie = (@cgi.params['ie'] || [])[0] || 'UTF-8'
+		@ie = 'UTF-8' if @ie =~ /\AUTF-?8\z/i
 		begin
-			@query = Iconv.conv("utf-8", @ie, @query)
-                rescue
-			@query = NKF::nkf("-w -m0", @query)
+			@query = @query.dup.force_encoding( Encoding.find( @ie ) ).encode(
+				Encoding::UTF_8, invalid: :replace, undef: :replace )
+		rescue ArgumentError, Encoding::ConverterNotFoundError
+			@query = @query.dup.force_encoding( Encoding::UTF_8 ).scrub
 		end
-		@dict = @cgi.params['dict']
-		@mode = @cgi.params['mode'][0] || 'exactsearch'
-		@maxhit = (@cgi.params['maxhit'][0] || 10).to_i
-		@book = @cgi.params['book'][0].to_i
+		@dict = @cgi.params['dict'] || []
+		@mode = (@cgi.params['mode'] || [])[0] || 'exactsearch'
+		@maxhit = ((@cgi.params['maxhit'] || [])[0] || 10).to_i
+		@book = ((@cgi.params['book'] || [])[0] || 0).to_i
 		@decoration = 0
 		@dicts = []
 		@dictlist.each do |item|
@@ -95,24 +123,24 @@ class LetMeSee
 	end
 
 	def html_output( str )
-		r = str.gsub(/\\</, '<').gsub(/\\>/, '>').gsub(/\\"/, '"')
+		r = to_utf8( str )
+		r = r.gsub(/\\</, '<').gsub(/\\>/, '>').gsub(/\\"/, '"')
 		r.gsub!(/<reference>(.+?)<\/reference (.+?)>/) { "<a href=\"#{@index}?mode=reference&amp;#{$2}\">#{$1}</a>" }
 		r.gsub!(/<mono_graphic (.+?)>(.+?)<\/mono_graphic (.+?)>/) {"<img src=\"#{@index}?mode=mono_graphic&amp;#{$3}&amp;#{$1}\" alt=\"[画像]\">#{$2}" }
 		return r
 	end
 
 	def eval_rhtml( )
-		files = ["header.rhtml", @rhtml, "footer.rhtml"]
+		files = ["header.rhtml", @rhtml, "footer.rhtml"].compact
 		rhtml = files.collect {|file|
 			path = "#{PATH}/skel/#{file}"
-			File::open( path ) {|f| f.read }
+			read_text( path )
 		}.join
-		r = ERB::new( rhtml.untaint, nil, 1 ).result( binding )
-		r
+		ERB.new( rhtml, trim_mode: 1 ).result( binding )
 	end
 
 	def load_conf
-		eval( File::open( "#{PATH}/letmesee.conf" ) { |f| f.read }.untaint )
+		eval( read_text( "#{PATH}/letmesee.conf" ) )
 		@num_columns = 3 unless @num_columns
 		@ispell_command = "ispell" unless @ispell_command
 		@ispell_dict_list = ['american'] unless @ispell_dict_list
@@ -152,14 +180,15 @@ class LetMeSee
 	end
 
 	# スペル・チェック
-	def spell_check (word, dict)
+	def spell_check(word, dict)
 		begin
 			result = nil
 			IO.popen("#{@ispell_command} -a -m -C -d #{dict}", 'r+') do |io|
-				io.write("#{Iconv.conv('iso-8859-1', 'utf-8', word)}\n")
+				io.write("#{word.encode('ISO-8859-1', invalid: :replace, undef: :replace)}\n")
 				io.close_write()
 				io.gets() # Ignore this header line.
-				result = Iconv.conv('utf-8', 'iso-8859-1', io.read)
+				result = io.read.force_encoding( Encoding::ISO_8859_1 ).encode(
+					Encoding::UTF_8, invalid: :replace, undef: :replace )
 			end
 			if $? == 0
 				if /\A\+ (.*)/ =~ result
@@ -226,12 +255,14 @@ class LetMeSee
         end
 
 	# 検索 (完全一致/前方一致/後方一致/条件検索)
-	def search ( book )
+	def search( book )
 		b = @dicts[book]
 		b.hookset = hookset(book)
-		Stem::stem( NKF.nkf('-e', convert_to_ascii(@query)) ).split(/\|/).each do |i|
+		query_euc = convert_to_ascii(@query).encode( Encoding::EUC_JP,
+			invalid: :replace, undef: :replace )
+		Stem::stem( query_euc ).split(/\|/).each do |i|
 			if mode == 'keywordsearch'
-				result = b.send(mode, i.split(/(\241\241|\s)/e), maxhit ).uniq
+				result = b.send(mode, i.split(KEYWORD_SEPARATOR), maxhit ).uniq
 			else
 				result = b.send(mode, i, maxhit ).uniq
 			end
@@ -243,7 +274,7 @@ class LetMeSee
 	end
 
 	# リファレンスの表示等
-	def content (book)
+	def content(book)
 		b = @dicts[book]
 		b.hookset = hookset(book)
 		page = @cgi.params['page'][0].to_i
@@ -252,14 +283,14 @@ class LetMeSee
 	end
 
 	# メニュー
-	def menu (book)
+	def menu(book)
 		b = @dicts[book]
 		b.hookset = hookset(book)
 		return b.menu if b.menu_available?
 	end
 
 	# 著作権表示
-	def copyright (book)
+	def copyright(book)
 		b = @dicts[book]
 		b.hookset = hookset(book)
 		return b.copyright if b.copyright_available?
@@ -270,6 +301,7 @@ class LetMeSee
 		code = @cgi.params['code'][0].to_i
 		b = @dicts[@book]
 		b.fontcode = @fontcode
+		$stdout.binmode
 		print @cgi.header( {'type' => 'image/gif'} )
 		print b.get_widefont(code).to_gif
 	end
@@ -279,6 +311,7 @@ class LetMeSee
 		code = @cgi.params['code'][0].to_i
 		b = @dicts[@book]
 		b.fontcode = @fontcode
+		$stdout.binmode
 		print @cgi.header( {'type' => 'image/gif'} )
 		print b.get_narrowfont(code).to_gif
 	end
@@ -291,6 +324,7 @@ class LetMeSee
 		width = @cgi.params['width'][0].to_i
 		height = @cgi.params['height'][0].to_i
 		pos = EB::Position.new(page, offset)
+		$stdout.binmode
 		print @cgi.header( {'type' => 'image/bmp'} )
 		print b.read_monographic(pos, width, height) do |data|
 			print data
@@ -301,6 +335,7 @@ class LetMeSee
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
 		pos = EB::Position.new(page, offset)
+		$stdout.binmode
 		print @cgi.header( {'type' => 'image/bmp'} )
 		b.read_colorgraphic(pos) do |data|
 			print data
@@ -311,6 +346,7 @@ class LetMeSee
 		page = @cgi.params['page'][0].to_i
 		offset = @cgi.params['offset'][0].to_i
 		pos = EB::Position.new(page, offset)
+		$stdout.binmode
 		print @cgi.header( {'type' => 'image/jpeg'} )
 		b.read_colorgraphic(pos) do |data|
 			print data
@@ -326,6 +362,7 @@ class LetMeSee
 		offset2 = @cgi.params['offset2'][0].to_i
 		pos1 = EB::Position.new(page, offset)
 		pos2 = EB::Position.new(page2, offset2)
+		$stdout.binmode
 		print @cgi.header( {'type' => 'audio/wav'} )
 		b.read_wavedata(pos1, pos2) do |data|
 			print data
@@ -339,6 +376,7 @@ class LetMeSee
 		offset = @cgi.params['offset'][0].to_i
 		page2 = @cgi.params['page2'][0].to_i
 		offset2 = @cgi.params['offset2'][0].to_i
+		$stdout.binmode
 		print @cgi.header( {'type' => 'video/mpeg'} )
 		b.read_mpeg(page, offset, page2, offset2) do |data|
 			print data
@@ -346,7 +384,7 @@ class LetMeSee
 	end
 
 	# 各種フックの設定
-	def hookset (book)
+	def hookset(book)
 		h = EB::Hookset.new
 		h.register(EB::HOOK_NEWLINE) do |eb2,argv|
 			"\\<br\\>\n"
@@ -461,6 +499,6 @@ class LetMeSee
 	end
 
 	def conv(str)
-		NKF::nkf('-Ew -m0', str)
-        end
+		to_utf8( str )
+	end
 end

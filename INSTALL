@@ -3,8 +3,8 @@
 'let me see...' は RubyEB を使った CGI として実装されています。実行する
 ためには WWW サーバだけでなく、RubyEB が必要です。
 
- ・ RubyEB の開発元
-    http://rubyeb.sourceforge.net/
+ ・ RubyEB の開発元 (Ruby 3対応版フォーク)
+    https://github.com/fdiary/rubyeb
 
 .htaccess ファイルのサンプルとして dot.htaccess を同梱してありますので、
 必要に応じて書き換えてください。

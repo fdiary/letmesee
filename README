@@ -1,7 +1,7 @@
 ◆電子辞書検索ウェブアプリケーション let me see...
 <http://openlab.jp/edict/letmesee/>
 
-  かずひこ <kazuhiko@fdiary.net>
+  かずひこ <kazuhiko.fdiary@gmail.com>
 
 ◇特徴
 
@@ -15,7 +15,7 @@ Ruby
 EB Library <http://www.sra.co.jp/people/m-kasahr/eb/>
   バージョン 3.3 以降
 
-RubyEB <http://rubyeb.sourceforge.net/>
+RubyEB <https://github.com/fdiary/rubyeb> (Ruby 3対応版フォーク)
   バージョン 2.2 以降
 
 電子辞書

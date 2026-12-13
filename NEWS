@@ -1,6 +1,6 @@
 * 未リリース
 
-** Ruby 3.x に対応。
+** Ruby 3.x に対応。WEBrick で動かすための serve.rb を追加。
 
 * Changes in 1.2
 

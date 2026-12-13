@@ -12,6 +12,14 @@
 辞書の設定は、letmesee.conf.sample を letmesee.conf にコピーして編集して
 ください。
 
+手元で試すときは、letmesee.conf を用意したうえで
+
+  ruby serve.rb
+
+を実行すると WEBrick で起動します (既定では
+http://127.0.0.1:8000/index.rb )。ポートやバインドアドレスは環境変数
+PORT / BIND で変更できます。
+
 ◇注意
 
 'let me see...' そのものは、一切のアクセス制限を設けていません。http サー
